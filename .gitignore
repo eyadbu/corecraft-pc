@@ -1,0 +1,16 @@
+# IDE & Editor directories
+.idea/
+.vscode/
+*.iml
+
+# macOS & Windows system files
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+
+# Logs & temporary files
+*.log
+*.tmp
+node_modules/

@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<!--
+  File: catalog.html
+  Team Member: Meshal (Member 2)
+  Course: CS3810: Web Development - Lab 8 (Course Project: CoreCraft PC)
+  Description:
+    Hardware & prebuilt systems catalog featuring 12 vetted CoreCraft PC towers,
+    standalone component bundles, cooling/chassis kits, and calibrated OLED desk
+    gear. Supports real-time multi-word instant search with inline validation,
+    category/stock/budget filters, sorting, grid/list layout switching, and an
+    in-place build estimate shortlist tray.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse CoreCraft PC prebuilt gaming towers, dual-GPU workstations, ProArt RTX 5070 Ti graphics cards, Ryzen 9 creator bundles, DDR5 kits, and OLED displays in SAR.">
+  <title>Hardware Catalog | CoreCraft PC</title>
+  <link rel="icon" type="image/svg+xml" href="images/corecraft-logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/media.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="js/interactive.js" defer></script>
+  <script src="js/filter.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-bar">
+        <a href="index.html" class="brand-logo">
+          <img src="images/corecraft-logo.svg" alt="" width="30" height="30" class="brand-mark" aria-hidden="true">
+          <span>Core<span class="brand-accent">Craft</span> PC</span>
+        </a>
+        <p class="brand-tagline">Bespoke Rigs &bull; Workstations &bull; Desk Hardware</p>
+      </div>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="catalog.html" aria-current="page">Catalog</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="booking.html">Custom Build</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <div class="container">
+      <section class="page-hero" aria-labelledby="catalog-page-title">
+        <p class="eyebrow">Hardware &amp; Systems Catalog &bull; 2026 KSA Stock</p>
+        <h1 id="catalog-page-title">Curated Systems &amp; Boutique Components</h1>
+        <p class="lead">
+          Every prebuilt tower, graphics card, creator motherboard bundle, and calibrated peripheral in our catalog is bench-vetted for quiet thermals and ATX 3.1 stability. Filter live by category, availability, or SAR budget, and shortlist parts into an instant build estimate.
+        </p>
+      </section>
+
+      <ul class="assurance-strip" aria-label="CoreCraft catalog guarantees">
+        <li>
+          <span class="assurance-value">100% Genuine</span>
+          <span class="assurance-label">Authorized KSA &amp; GCC stock</span>
+        </li>
+        <li>
+          <span class="assurance-value">15% VAT Included</span>
+          <span class="assurance-label">Transparent SAR retail pricing</span>
+        </li>
+        <li>
+          <span class="assurance-value">BIOS &amp; Clearance</span>
+          <span class="assurance-label">Technician-audited compatibility</span>
+        </li>
+        <li>
+          <span class="assurance-value">Insured Courier</span>
+          <span class="assurance-label">Foam-locked shipping across KSA</span>
+        </li>
+      </ul>
+
+      <section class="controls-panel" aria-labelledby="catalog-controls-heading">
+        <h2 id="catalog-controls-heading" class="sr-only">Search, filter, and sort hardware catalog</h2>
+
+        <form id="catalog-search-form" class="catalog-search-form" novalidate>
+          <label for="catalog-search" class="search-label">Instant Search by Model, GPU, Socket, or SKU</label>
+          <div class="search-input-row">
+            <input
+              type="search"
+              id="catalog-search"
+              name="q"
+              class="search-input"
+              maxlength="85"
+              placeholder="Try: RTX 5070 Ti, Ryzen 9, DDR5, ITX, OLED, walnut, 1000W..."
+              aria-describedby="catalog-search-error">
+            <button type="submit" class="btn-primary">Filter</button>
+            <button type="button" id="catalog-clear" class="btn-secondary">Reset All</button>
+          </div>
+          <div id="catalog-suggestions" class="search-suggestions" role="group" aria-label="Quick hardware search tags">
+            <span class="suggestions-label">Quick tags:</span>
+            <button type="button" class="chip-btn" data-query="RTX 5070">RTX 5070</button>
+            <button type="button" class="chip-btn" data-query="Ryzen">Ryzen</button>
+            <button type="button" class="chip-btn" data-query="DDR5">DDR5</button>
+            <button type="button" class="chip-btn" data-query="ITX">ITX</button>
+            <button type="button" class="chip-btn" data-query="OLED">OLED</button>
+            <button type="button" class="chip-btn" data-query="Walnut">Walnut</button>
+          </div>
+          <p id="catalog-search-error" class="search-error" role="alert" hidden></p>
+        </form>
+
+        <p class="controls-label" id="catalog-filter-label">Product Category</p>
+        <div class="filter-toolbar" data-filter-group="catalog" role="group" aria-labelledby="catalog-filter-label">
+          <button type="button" class="filter-btn is-active" data-filter="all" data-label="All Products" aria-pressed="true">
+            All Products <span class="filter-count">(12)</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="systems" data-label="Prebuilt Systems" aria-pressed="false">
+            Prebuilt Systems <span class="filter-count">(4)</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="components" data-label="Core Components" aria-pressed="false">
+            Core Components <span class="filter-count">(3)</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="cooling-chassis" data-label="Cooling &amp; Chassis" aria-pressed="false">
+            Cooling &amp; Chassis <span class="filter-count">(2)</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="gear" data-label="Displays &amp; Gear" aria-pressed="false">
+            Displays &amp; Gear <span class="filter-count">(3)</span>
+          </button>
+        </div>
+
+        <div class="filter-selects-row">
+          <div class="filter-selects-group">
+            <div class="filter-field">
+              <label for="catalog-stock" class="sort-label">Availability</label>
+              <select id="catalog-stock" class="sort-select" name="stock">
+                <option value="all">All Stock States</option>
+                <option value="in-stock">In Stock Ready</option>
+                <option value="limited-order">Low Stock / Built to Order</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="catalog-budget" class="sort-label">Price Ceiling</label>
+              <select id="catalog-budget" class="sort-select" name="budget">
+                <option value="all">Any Budget (SAR)</option>
+                <option value="2000">Up to 2,000 SAR</option>
+                <option value="5000">Up to 5,000 SAR</option>
+                <option value="8000">Up to 8,000 SAR</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="catalog-sort" class="sort-label">Sort Order</label>
+              <select id="catalog-sort" class="sort-select" name="sort">
+                <option value="featured">Featured Lineup</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="name-asc">Name: A to Z</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="view-mode-field">
+            <span class="sort-label" id="catalog-view-label">Layout</span>
+            <div id="catalog-view-toggle" class="btn-group" role="group" aria-labelledby="catalog-view-label">
+              <button type="button" class="btn-segment is-active" data-view="grid" aria-pressed="true">Grid Cards</button>
+              <button type="button" class="btn-segment" data-view="list" aria-pressed="false">Spec List</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-footer-row">
+          <p id="catalog-status" class="status-message" aria-live="polite">
+            Showing 12 of 12 products &mdash; All Products (Featured Lineup)
+          </p>
+          <p class="status-hint">Use &ldquo;+ Estimate&rdquo; on any card to build a multi-item SAR quote in place.</p>
+        </div>
+      </section>
+
+      <!-- Live In-Place Build Estimate Tray -->
+      <section id="catalog-estimate" class="estimate-tray" aria-labelledby="catalog-estimate-heading" hidden>
+        <div class="estimate-tray-top">
+          <div class="estimate-heading-group">
+            <p id="catalog-estimate-heading" class="estimate-eyebrow">Live Build Shortlist &amp; Estimate</p>
+            <p id="catalog-estimate-summary" class="estimate-summary-text" aria-live="polite">0 items selected</p>
+          </div>
+          <div class="estimate-total-group">
+            <div class="estimate-price-stack">
+              <span id="catalog-estimate-total" class="estimate-total-value">0 SAR</span>
+              <span id="catalog-estimate-vat" class="estimate-vat-caption">Includes 15% KSA VAT</span>
+            </div>
+            <div class="estimate-actions">
+              <a id="catalog-estimate-cta" href="booking.html" class="btn-primary btn-sm">Request Custom Quote</a>
+              <button type="button" id="catalog-estimate-clear" class="btn-ghost btn-sm">Clear Shortlist</button>
+            </div>
+          </div>
+        </div>
+        <ul id="catalog-estimate-pills" class="estimate-pills" aria-label="Shortlisted hardware items"></ul>
+      </section>
+
+      <section aria-labelledby="catalog-grid-heading">
+        <div class="section-header-row">
+          <h2 id="catalog-grid-heading" class="section-heading">Available Systems, Components &amp; Gear</h2>
+          <a href="pricing.html" class="btn-ghost">Compare All in Pricing Table &rarr;</a>
+        </div>
+
+        <div id="catalog-grid" class="catalog-grid">
+          <!-- 1. Northline Obsidian -->
+          <article
+            class="product-card"
+            data-id="cc-sys-01"
+            data-order="1"
+            data-category="systems"
+            data-stock="in-stock"
+            data-price="7499"
+            data-title="Northline Obsidian Mid-Tower"
+            data-keywords="prebuilt gaming rig pc intel core ultra 7 asus proart rtx 5070 ti 16gb 32gb corsair dominator ddr5 2tb nvme walnut 1440p 4k quiet">
+            <div class="product-media">
+              <img
+                src="images/build-north-obsidian.jpg"
+                alt="Northline Obsidian mid-tower PC with oiled American walnut front airflow slats, brushed dark graphite frame, hexagonal bronze CoreCraft badge, and ASUS ProArt GeForce RTX 5070 Ti inside."
+                width="1200"
+                height="800">
+              <span class="stock-badge stock-in">In Stock &bull; 2&ndash;3 Days</span>
+            </div>
+            <div class="product-body">
+              <div class="product-meta-top">
+                <span class="category-badge">Prebuilt System</span>
+                <span class="product-sku">SKU: CC-SYS-01</span>
+              </div>
+              <h3 class="product-title">Northline Obsidian Mid-Tower</h3>
+              <p class="product-desc">Signature walnut-slatted 45L gaming and studio desktop tuned to 28 dBA idle with zero harsh RGB glare.</p>
+              <dl class="product-spec-list">
+                <div class="product-spec-item">
+                  <dt>CPU / GPU</dt>
+                  <dd>Core Ultra 7 &bull; RTX 5070 Ti 16GB</dd>
+                </div>
+                <div class="product-spec-item">
+                  <dt>RAM / SSD</dt>
+                  <dd>32GB Dominator &bull; 2TB Gen4</dd>
+                </div>
+                <div class="product-spec-item">
+                  <dt>Power / Noise</dt>
+                  <dd>850W ATX 3.1 &bull; 28 dBA</dd>
+                </div>
+              </dl>
+              <div class="product-footer">
+                <div class="price-block">
+                  <span class="price-caption">15% VAT incl.</span>
+                  <span class="price-tag">7,499 SAR</span>
+                </div>
+                <div class="product-actions">
+                  <button type="button" class="btn-outline-accent btn-sm js-shortlist-btn" data-shortlist-id="cc-sys-01" aria-pressed="false">+ Estimate</button>
+                  <a href="booking.html?build=Northline%20Obsidian" class="btn-primary btn-sm">Configure</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Chalk Studio Panoramic -->
+          <article
+            class="product-card"
+            data-id="cc-sys-02"
+            data-order="2"
+            data-category="systems"
+            data-stock="in-stock"
+            data-price="6899"
+            data-title="Chalk Studio Panoramic Rig"
+            data-keywords="prebuilt gaming rig white pc amd ryzen 7 9800x3d gigabyte aero rtx 5070 12gb trident z5 32gb ddr5 oak dual chamber 1440p 240hz">
+            <div class="product-media">
+              <img
+                src="images/build-alabaster-studio.jpg"
+                alt="Chalk Studio Panoramic dual-chamber off-white gaming PC with light oak top trim, vertical GIGABYTE AERO GeForce RTX 5070, and Trident Z5 DDR5 memory."
+                width="1200"
+                height="800">
+              <span class="stock-badge stock-in">In Stock &bull; 2&ndash;3 Days</span>
+            </div>
+            <div class="product-body">
+              <div class="product-meta-top">
+                <span class="category-badge">Prebuilt System</span>
+                <span class="product-sku">SKU: CC-SYS-02</span>
+              </div>
+              <h3 class="product-title">Chalk Studio Panoramic Rig</h3>
+              <p class="product-desc">Dual-chamber matte chalk showcase pairing AMD 3D V-Cache gaming speed with a vertical AERO graphics mount.</p>
+              <dl class="product-spec-list">
+                <div class="product-spec-item">
+                  <dt>CPU / GPU</dt>
+                  <dd>Ryzen 7 9800X3D &bull; RTX 5070</dd>
+                </div>
+                <div class="product-spec-item">
+                  <dt>RAM / SSD</dt>
+                  <dd>32GB Trident Z5 &bull; 2TB Gen4</dd>
+                </div>
+                <div class="product-spec-item">
+                  <dt>Cooling / Noise</dt>
+                  <dd>360mm White AIO &bull; 27 dBA</dd>
+                </div>
+              </dl>
+              <div class="product-footer">
+                <div class="price-block">
+                  <span class="price-caption">15% VAT incl.</span>
+                  <span class="price-tag">6,899 SAR</span>
+                </div>
+                <div class="product-actions">
+                  <button type="button" class="btn-outline-accent btn-sm js-shortlist-btn" data-shortlist-id="cc-sys-02" aria-pressed="false">+ Estimate</button>
+                  <a href="booking.html?build=Chalk%20Studio%20Panoramic" class="btn-primary btn-sm">Configure</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Era 10L Compact ITX -->
+          <article
+            class="product-card"
+            data-id="cc-sys-03"
+            data-order="3"
+            data-category="systems"
+            data-stock="in-stock"
+            data-price="4850"
+            data-title="Era 10L Compact ITX Desktop"
+            data-keywords="prebuilt sff mini itX compact small desktop intel core ultra 5 rtx 5060 ti 16gb 32gb ddr5 1tb walnut aluminum portable quiet">
+            <div class="product-media">
+              <img
+                src="images/build-era-compact.jpg"
+                alt="Era 10L Compact Mini-ITX desktop PC crafted from curved dark slate aluminum with a slatted American walnut top lid and inlaid brass CoreCraft PC emblem."
+                width="1200"
+                height="800">
+              <span class="stock-badge stock-in">In Stock &bull; 2&ndash;3 Days</span>
+            </div>
+            <div class="product-body">
+              <div class="product-meta-top">
+                <span class="category-badge">Prebuilt System</span>
+                <span class="product-sku">SKU: CC-SYS-03</span>
+              </div>
+              <h3 class="product-title">Era 10L Compact ITX Desktop</h3>
+              <p class="product-desc">Book-sized 10.4-liter anodized aluminum and walnut SFF build engineered for clutter-free engineering and study desks.</p>
+              <dl class="product-spec-list">
+                <div class="product-spec-item">
+                  <dt>CPU / GPU</dt>
+                  <dd>Core Ultra 5 &bull; RTX 5060 Ti 16GB</dd>
+                </div>
+                <div class="product-spec-item">
+                  <dt>RAM / SSD</dt>
+                  <dd>32GB DDR5-5600 &bull; 1TB Gen4</dd>
+                </div>
+                <div class="product-spec-item">
+                  <dt>Footprint / PSU</dt>
+                  <dd>10.4L Unibody &bull; 750W SFX</dd>
+                </div>
+              </dl>
+              <div class="product-footer">
+                <div class="price-block">
+                  <span class="price-caption">15% VAT incl.</span>
+                  <span class="price-tag">4,850 SAR</span>
+                </div>
+                <div class="product-actions">
+                  <button type="button" class="btn-outline-accent btn-sm js-shortlist-btn" data-shortlist-id="cc-sys-03" aria-pressed="false">+ Estimate</button>
+                  <a href="booking.html?build=Era%2010L%20Compact%20ITX" class="btn-primary btn-sm">Configure</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Monolith Dual-GPU Pro -->
+          <article
+            class="product-card"
+            data-id="cc-sys-04"
+            data-order="4"
+            data-category="systems"
+            data-stock="built-to-order"
+            data-price="21900"
+            data-title="Monolith Dual-GPU Pro Workstation"
+            data-keywords="prebuilt workstation ai deep learning blender rendering 8k amd ryzen 9 9950x dual rtx 5090 64gb vram 128gb ddr5 4tb gen5 1600w titanium">
+            <div class="product-media">
+              <img
+                src="images/build-monolith-pro.jpg"
+                alt="Monolith Dual-GPU Pro gunmetal full-tower workstation with CNC bronze louvers, dual-tower dark air cooler, 128GB Corsair DDR5, and twin stacked GeForce RTX 5090 cards."
+                width="1200"
+                height="800"
+                loading="lazy">
+              <span class="stock-badge stock-order">Built to Order &bull; 4&ndash;5 Days</span>
+            </div>
+            <div class="product-body">
+              <div class="product-meta-top">
+                <span class="category-badge">Prebuilt System</span>
+                <span class="product-sku">SKU: CC-SYS-04</span>
+              </div>
+              <h3 class="product-title">Monolith Dual-GPU Pro Workstation</h3>
+              <p class="product-desc">Uncompromising 64GB VRAM compute tower built for local LLM training, multi-hour 3D rendering, and 8K color grading.</p>
+              <dl class="product-spec-list">
+                <div class="product-spec-item">
+                  <dt>CPU / GPUs</dt>
+                  <dd>Ryzen 9 9950X &bull; 2&times; RTX 5090</dd>
+                </div>
+                <div class="product-spec-item">
+                  <dt>RAM / SSD</dt>
+                  <dd>128GB DDR5 &bull; 4TB PCIe 5.0</dd>
+                </div>
+                <div class="product-spec-item">
+                  <dt>Power / Chassis</dt>
+                  <dd>1600W Titanium &bull; 64L Tower</dd>
+                </div>
+              </dl>
+              <div class="product-footer">
+                <div class="price-block">
+                  <span class="price-caption">15% VAT incl.</span>
+                  <span class="price-tag">21,900 SAR</span>
+                </div>
+                <div class="product-actions">
+                  <button type="button" class="btn-outline-accent btn-sm js-shortlist-btn" data-shortlist-id="cc-sys-04" aria-pressed="false">+ Estimate</button>
+                  <a href="booking.html?build=Monolith%20Dual-GPU%20Pro" class="btn-primary btn-sm">Configure</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. ProArt GeForce RTX 5070 Ti 16GB -->
+          <article
+            class="product-card"
+            data-id="cc-cmp-05"
+            data-order="5"
+            data-category="components"
+            data-stock="in-stock"
+            data-price="3899"
+            data-title="ProArt GeForce RTX 5070 Ti 16GB OC"
+            data-keywords="gpu graphics card video card nvidia geforce rtx 5070 ti 16gb gddr7 proart sff ready dlss 4 ray tracing 1440p 4k">
+            <div class="product-media">
+              <img
+                src="images/catalog/part-gpu-proart.jpg"
+                alt="Matte-black and brushed satin-bronze triple-fan ProArt GeForce RTX 5070 Ti 16GB graphics card photographed on an oiled American walnut workbench."
+                width="1200"
+                height="800"
+                loading="lazy">
+              <span class="stock-badge stock-in">In Stock &bull; Ships Next Day</span>
+            </div>
+            <div class="product-body">
+              <div class="product-meta-top">
+                <span class="category-badge">Core Component</span>
+                <span class="product-sku">SKU: CC-GPU-05</span>
+              </div>
+              <h3 class="product-title">ProArt GeForce RTX 5070 Ti 16GB OC</h3>
+              <p class="product-desc">Compact 2.5-slot matte obsidian shroud trimmed in satin bronze with axial-tech dual-ball bearing fans and 0dB idle stop.</p>
+              <dl class="product-spec-list">
+                <div class="product-spec-item">
+                  <dt>VRAM / Bus</dt>
+                  <dd>16GB GDDR7 &bull; 256-Bit</dd>
+                </div>
+                <div class="product-spec-item">
+                  <dt>Clearance</dt>
+                  <dd>300 mm Length &bull; 2.5-Slot</dd>
+                </div>
+                <div class="product-spec-item">
+                  <dt>Power Input</dt>
+                  <dd>16-Pin ATX 3.1 (750W Rec.)</dd>
+                </div>
+              </dl>
+              <div class="product-footer">
+                <div class="price-block">
+                  <span class="price-caption">15% VAT incl.</span>
+                  <span class="price-tag">3,899 SAR</span>
+                </div>
+                <div class="product-actions">
+                  <button type="button" class="btn-outline-accent btn-sm js-shortlist-btn" data-shortlist-id="cc-cmp-05" aria-pressed="false">+ Estimate</button>
+                  <a href="booking.html?build=Custom%20Build%20-%20ProArt%20RTX%205070%20Ti" class="btn-primary btn-sm">Add to Build</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. Ryzen 9 9950X + X870E Creator Motherboard Bundle -->
+          <article
+            class="product-card"
+            data-id="cc-cmp-06"
+            data-order="6"
+            data-category="components"
+            data-stock="in-stock"
+            data-price="4250"
+            data-title="Ryzen 9 9950X + X870E Creator Bundle"
+            data-keywords="cpu processor motherboard bundle amd ryzen 9 9950x am5 x870e proart creator usb4 wifi 7 pcie 5.0 16 core">
+            <div class="product-media">
+              <img
+                src="images/catalog/part-cpu-motherboard.jpg"
+                alt="Matte-black ATX X870E creator motherboard with brushed bronze VRM heatsinks beside an AMD Ryzen 9 processor resting on a walnut display block over basalt slate."
+                width="1200"
+                height="800"
+                loading="lazy">
+              <span class="stock-badge stock-in">In Stock &bull; BIOS Pre-Flashed</span>
+            </div>
+            <div class="product-body">
+              <div class="product-meta-top">
+                <span class="category-badge">Core Component</span>
+                <span class="product-sku">SKU: CC-CPU-06</span>
+              </div>
+              <h3 class="product-title">Ryzen 9 9950X + X870E Creator Bundle</h3>
+              <p class="product-desc">Pre-matched 16-core Zen 5 processor and X870E workstation board with dual USB4, 10GbE LAN, and latest AGESA BIOS.</p>
+              <dl class="product-spec-list">
+                <div class="product-spec-item">
+                  <dt>Cores / Boost</dt>
+                  <dd>16C / 32T &bull; Up to 5.7 GHz</dd>
+                </div>
+                <div class="product-spec-item">
+                  <dt>Platform</dt>
+                  <dd>AM5 ATX &bull; Dual PCIe 5.0</dd>
+                </div>
+                <div class="product-spec-item">
+                  <dt>Connectivity</dt>
+                  <dd>Dual 40Gbps USB4 &bull; Wi-Fi 7</dd>
+                </div>
+              </dl>
+              <div class="product-footer">
+                <div class="price-block">
+                  <span class="price-caption">15% VAT incl.</span>
+                  <span class="price-tag">4,250 SAR</span>
+                </div>
+                <div class="product-actions">
+                  <button type="button" class="btn-outline-accent btn-sm js-shortlist-btn" data-shortlist-id="cc-cmp-06" aria-pressed="false">+ Estimate</button>
+                  <a href="booking.html?build=Custom%20Build%20-%20Ryzen%209%209950X%20Bundle" class="btn-primary btn-sm">Add to Build</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. Dominator 64GB DDR5 + 2TB Gen5 NVMe Kit -->
+          <article
+            class="product-card"
+            data-id="cc-cmp-07"
+            data-order="7"
+            data-category="components"
+            data-stock="in-stock"
+            data-price="1690"
+            data-title="64GB DDR5-6000 + 2TB Gen5 NVMe Kit"
+            data-keywords="ram memory storage ssd nvme m.2 64gb ddr5 6000 cl30 expo xmp 2tb pcie 5.0 heatsink brass black">
+            <div class="product-media">
+              <img
+                src="images/catalog/part-ddr5-nvme.jpg"
+                alt="Flat-lay on oiled dark walnut showing two matte-black 32GB DDR5 memory modules with brushed brass top bars beside a heatsinked 2TB PCIe 5.0 M.2 NVMe SSD."
+                width="1200"
+                height="800"
+                loading="lazy">
+              <span class="stock-badge stock-in">In Stock &bull; QVL Verified</span>
+            </div>
+            <div class="product-body">
+              <div class="product-meta-top">
+                <span class="category-badge">Core Component</span>
+                <span class="product-sku">SKU: CC-MEM-07</span>
+              </div>
+              <h3 class="product-title">64GB DDR5-6000 + 2TB Gen5 NVMe Kit</h3>
+              <p class="product-desc">Low-latency CL30 dual-channel DDR5 paired with a extruded-fin 2TB PCIe 5.0 SSD for instant timeline scrubbing.</p>
+              <dl class="product-spec-list">
+                <div class="product-spec-item">
+                  <dt>Memory</dt>
+                  <dd>64GB (2&times;32GB) DDR5-6000 CL30</dd>
+                </div>
+                <div class="product-spec-item">
+                  <dt>NVMe Speed</dt>
+                  <dd>2TB Gen5 &bull; 12,400 MB/s Read</dd>
+                </div>
+                <div class="product-spec-item">
+                  <dt>Profiles</dt>
+                  <dd>AMD EXPO &amp; Intel XMP 3.0</dd>
+                </div>
+              </dl>
+              <div class="product-footer">
+                <div class="price-block">
+                  <span class="price-caption">15% VAT incl.</span>
+                  <span class="price-tag">1,690 SAR</span>
+                </div>
+                <div class="product-actions">
+                  <button type="button" class="btn-outline-accent btn-sm js-shortlist-btn" data-shortlist-id="cc-cmp-07" aria-pressed="false">+ Estimate</button>
+                  <a href="booking.html?build=Custom%20Build%20-%2064GB%20DDR5%20%2B%202TB%20Gen5" class="btn-primary btn-sm">Add to Build</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 8. CoreCraft 360 AIO + 1000W ATX 3.1 Power Kit -->
+          <article
+            class="product-card"
+            data-id="cc-col-08"
+            data-order="8"
+            data-category="cooling-chassis"
+            data-stock="in-stock"
+            data-price="1450"
+            data-title="CoreCraft 360 AIO + 1000W ATX 3.1 Kit"
+            data-keywords="cooling liquid cooler aio 360mm radiator psu power supply 1000w 80+ gold platinum atx 3.1 pcie 5.1 braided cables quiet">
+            <div class="product-media">
+              <img
+                src="images/catalog/part-aio-psu.jpg"
+                alt="360mm matte-black liquid CPU radiator with three stealth fans and a circular bronze-ringed pump block beside a 1000W modular PSU with combed black braided cables."
+                width="1200"
+                height="800"
+                loading="lazy">
+              <span class="stock-badge stock-in">In Stock &bull; 10-Yr PSU Warranty</span>
+            </div>
+            <div class="product-body">
+              <div class="product-meta-top">
+                <span class="category-badge">Cooling &amp; Power</span>
+                <span class="product-sku">SKU: CC-PWR-08</span>
+              </div>
+              <h3 class="product-title">CoreCraft 360 AIO + 1000W ATX 3.1 Kit</h3>
+              <p class="product-desc">Matched thermal and power foundation combining our brass-bezel 360mm liquid cooler with a native 12V-2x6 modular supply.</p>
+              <dl class="product-spec-list">
+                <div class="product-spec-item">
+                  <dt>Radiator</dt>
+                  <dd>360mm FDB Fans (22 dBA Idle)</dd>
+                </div>
+                <div class="product-spec-item">
+                  <dt>PSU Rating</dt>
+                  <dd>1000W 80+ Gold &bull; ATX 3.1</dd>
+                </div>
+                <div class="product-spec-item">
+                  <dt>Harness</dt>
+                  <dd>Pre-Combed Sleeved Cables</dd>
+                </div>
+              </dl>
+              <div class="product-footer">
+                <div class="price-block">
+                  <span class="price-caption">15% VAT incl.</span>
+                  <span class="price-tag">1,450 SAR</span>
+                </div>
+                <div class="product-actions">
+                  <button type="button" class="btn-outline-accent btn-sm js-shortlist-btn" data-shortlist-id="cc-col-08" aria-pressed="false">+ Estimate</button>
+                  <a href="booking.html?build=Custom%20Build%20-%20360%20AIO%20%2B%201000W%20PSU" class="btn-primary btn-sm">Add to Build</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 9. Northline Walnut & Graphite Mid-Tower Case -->
+          <article
+            class="product-card"
+            data-id="cc-col-09"
+            data-order="9"
+            data-category="cooling-chassis"
+            data-stock="limited"
+            data-price="899"
+            data-title="Northline Walnut Mid-Tower Chassis"
+            data-keywords="case pc chassis mid tower atx walnut wood graphite steel mesh airflow tempered glass usb-c">
+            <div class="product-media">
+              <img
+                src="images/catalog/part-chassis-walnut.jpg"
+                alt="Empty Northline mid-tower PC case on an oiled walnut workbench, showing vertical American walnut front slats, brass-trimmed feet, and clean dark steel motherboard tray."
+                width="1200"
+                height="800"
+                loading="lazy">
+              <span class="stock-badge stock-limited">Low Stock &bull; 4 Units Left</span>
+            </div>
+            <div class="product-body">
+              <div class="product-meta-top">
+                <span class="category-badge">Chassis</span>
+                <span class="product-sku">SKU: CC-CAS-09</span>
+              </div>
+              <h3 class="product-title">Northline Walnut Mid-Tower Chassis</h3>
+              <p class="product-desc">Real oiled American walnut front slats over fine dust mesh, tool-free side panels, and top 20Gbps USB-C front I/O.</p>
+              <dl class="product-spec-list">
+                <div class="product-spec-item">
+                  <dt>Form Factor</dt>
+                  <dd>45L ATX / mATX / Mini-ITX</dd>
+                </div>
+                <div class="product-spec-item">
+                  <dt>GPU / Rad Fit</dt>
+                  <dd>Up to 355 mm GPU &bull; 360mm Front</dd>
+                </div>
+                <div class="product-spec-item">
+                  <dt>Materials</dt>
+                  <dd>Solid Walnut, Steel &amp; Brass Feet</dd>
+                </div>
+              </dl>
+              <div class="product-footer">
+                <div class="price-block">
+                  <span class="price-caption">15% VAT incl.</span>
+                  <span class="price-tag">899 SAR</span>
+                </div>
+                <div class="product-actions">
+                  <button type="button" class="btn-outline-accent btn-sm js-shortlist-btn" data-shortlist-id="cc-col-09" aria-pressed="false">+ Estimate</button>
+                  <a href="booking.html?build=Custom%20Build%20-%20Northline%20Walnut%20Chassis" class="btn-primary btn-sm">Add to Build</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 10. Atelier 27" 1440p 240Hz OLED Display -->
+          <article
+            class="product-card"
+            data-id="cc-ger-10"
+            data-order="10"
+            data-category="gear"
+            data-stock="in-stock"
+            data-price="2799"
+            data-title="Atelier 27-Inch 1440p 240Hz OLED"
+            data-keywords="monitor screen display 27 inch 1440p qhd 240hz oled hdr gaming creator calibrated usb-c kvm">
+            <div class="product-media">
+              <img
+                src="images/catalog/part-monitor-oled.jpg"
+                alt="Ultra-thin-bezel 27-inch OLED monitor on a matte-black and brushed-bronze stand displaying golden desert sand dunes on an oiled walnut desk."
+                width="1200"
+                height="800"
+                loading="lazy">
+              <span class="stock-badge stock-in">In Stock &bull; Delta E &lt; 2</span>
+            </div>
+            <div class="product-body">
+              <div class="product-meta-top">
+                <span class="category-badge">Display</span>
+                <span class="product-sku">SKU: CC-MON-10</span>
+              </div>
+              <h3 class="product-title">Atelier 27-Inch 1440p 240Hz OLED</h3>
+              <p class="product-desc">Anti-glare matte WOLED panel factory-calibrated to sRGB &amp; DCI-P3 with 0.03 ms response and 90W USB-C KVM.</p>
+              <dl class="product-spec-list">
+                <div class="product-spec-item">
+                  <dt>Panel / Rate</dt>
+                  <dd>2560&times;1440 OLED &bull; 240Hz</dd>
+                </div>
+                <div class="product-spec-item">
+                  <dt>Color Accuracy</dt>
+                  <dd>99% DCI-P3 &bull; Factory Report</dd>
+                </div>
+                <div class="product-spec-item">
+                  <dt>Inputs</dt>
+                  <dd>DP 1.4, 2&times; HDMI 2.1, USB-C 90W</dd>
+                </div>
+              </dl>
+              <div class="product-footer">
+                <div class="price-block">
+                  <span class="price-caption">15% VAT incl.</span>
+                  <span class="price-tag">2,799 SAR</span>
+                </div>
+                <div class="product-actions">
+                  <button type="button" class="btn-outline-accent btn-sm js-shortlist-btn" data-shortlist-id="cc-ger-10" aria-pressed="false">+ Estimate</button>
+                  <a href="booking.html?build=Atelier%2027-Inch%20OLED%20Display" class="btn-primary btn-sm">Order Gear</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 11. Atelier Dual 27-Inch Complete Desk Suite -->
+          <article
+            class="product-card"
+            data-id="cc-ger-11"
+            data-order="11"
+            data-category="gear"
+            data-stock="in-stock"
+            data-price="3699"
+            data-title="Atelier Dual 27-Inch Desk Suite"
+            data-keywords="full desk setup dual monitor arm 27 inch oled ips walnut desk 160x75 bias light felt deskmat">
+            <div class="product-media">
+              <img
+                src="images/setup-atelier-dual.jpg"
+                alt="Complete dual 27-inch monitor workspace mounted on a single matte-black clamp arm over an oiled American walnut desktop with warm 2700K bias lighting and wool-felt mat."
+                width="1200"
+                height="800"
+                loading="lazy">
+              <span class="stock-badge stock-in">In Stock &bull; Bundle Savings</span>
+            </div>
+            <div class="product-body">
+              <div class="product-meta-top">
+                <span class="category-badge">Full Setup</span>
+                <span class="product-sku">SKU: CC-SET-11</span>
+              </div>
+              <h3 class="product-title">Atelier Dual 27-Inch Desk Suite</h3>
+              <p class="product-desc">Turnkey dual-screen ergonomic bundle with 240Hz OLED + calibrated IPS companion, dual clamp arm, walnut top, and bias light.</p>
+              <dl class="product-spec-list">
+                <div class="product-spec-item">
+                  <dt>Displays</dt>
+                  <dd>27&quot; 240Hz OLED + 27&quot; IPS</dd>
+                </div>
+                <div class="product-spec-item">
+                  <dt>Surface</dt>
+                  <dd>160 &times; 75 cm Oiled Walnut Top</dd>
+                </div>
+                <div class="product-spec-item">
+                  <dt>Extras</dt>
+                  <dd>Dual Arm, 2700K Strip &amp; XL Mat</dd>
+                </div>
+              </dl>
+              <div class="product-footer">
+                <div class="price-block">
+                  <span class="price-caption">15% VAT incl.</span>
+                  <span class="price-tag">3,699 SAR</span>
+                </div>
+                <div class="product-actions">
+                  <button type="button" class="btn-outline-accent btn-sm js-shortlist-btn" data-shortlist-id="cc-ger-11" aria-pressed="false">+ Estimate</button>
+                  <a href="booking.html?build=Atelier%20Dual%2027-Inch%20Desk" class="btn-primary btn-sm">Order Suite</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 12. Tactile Desk Gear Kit -->
+          <article
+            class="product-card"
+            data-id="cc-ger-12"
+            data-order="12"
+            data-category="gear"
+            data-stock="in-stock"
+            data-price="1199"
+            data-title="Tactile 75% Desk Gear Kit"
+            data-keywords="peripherals keyboard mechanical 75% aluminum pbt walnut wrist rest wireless mouse 54g studio headphones headset wool felt deskmat">
+            <div class="product-media">
+              <img
+                src="images/setup-tactile-kit.jpg"
+                alt="Overhead studio flat-lay of the CoreCraft Tactile Desk Gear Kit featuring a 75-percent aluminum mechanical keyboard, walnut wrist rest, 54g brass-wheel wireless mouse, studio headphones, and wool-felt mat."
+                width="1200"
+                height="800"
+                loading="lazy">
+              <span class="stock-badge stock-in">In Stock &bull; 4-Piece Suite</span>
+            </div>
+            <div class="product-body">
+              <div class="product-meta-top">
+                <span class="category-badge">Peripherals</span>
+                <span class="product-sku">SKU: CC-KIT-12</span>
+              </div>
+              <h3 class="product-title">Tactile 75% Desk Gear Kit</h3>
+              <p class="product-desc">Gasket-mounted 75% CNC aluminum keyboard, walnut palm rest, 54g wireless mouse, studio headphones, and merino deskmat.</p>
+              <dl class="product-spec-list">
+                <div class="product-spec-item">
+                  <dt>Keyboard</dt>
+                  <dd>75% Hot-Swap CNC + Brass Knob</dd>
+                </div>
+                <div class="product-spec-item">
+                  <dt>Mouse / Audio</dt>
+                  <dd>54g Dual-Wireless &bull; Closed-Back</dd>
+                </div>
+                <div class="product-spec-item">
+                  <dt>Craft</dt>
+                  <dd>Walnut Rest &amp; 900&times;400 Felt Mat</dd>
+                </div>
+              </dl>
+              <div class="product-footer">
+                <div class="price-block">
+                  <span class="price-caption">15% VAT incl.</span>
+                  <span class="price-tag">1,199 SAR</span>
+                </div>
+                <div class="product-actions">
+                  <button type="button" class="btn-outline-accent btn-sm js-shortlist-btn" data-shortlist-id="cc-ger-12" aria-pressed="false">+ Estimate</button>
+                  <a href="booking.html?build=Tactile%20Desk%20Gear%20Kit" class="btn-primary btn-sm">Order Kit</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div id="catalog-empty" class="empty-state" role="status" hidden>
+          <p>
+            No catalog products matched<span id="catalog-empty-query"></span>. Try broadening your price ceiling or clearing active filters.
+          </p>
+          <div class="empty-actions">
+            <button type="button" id="catalog-empty-reset" class="btn-secondary">Show All 12 Products</button>
+            <a href="booking.html" class="btn-primary">Request a Sourced Part</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-banner" aria-labelledby="catalog-cta-heading">
+        <div>
+          <h2 id="catalog-cta-heading">Want a Side-by-Side Price &amp; Service Breakdown?</h2>
+          <p>
+            Compare every build tier, upgrade bundle, and BYOP workshop assembly rate in our sortable pricing matrix, or send your shortlisted parts directly to a CoreCraft technician.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a href="pricing.html" class="btn-primary">Open Full Pricing Table</a>
+          <a href="booking.html" class="btn-secondary">Start Custom Build Request</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>CoreCraft PC</h2>
+          <p>Hand-built gaming systems, quiet creator workstations, and tactile desk gear engineered for clean thermals and long-term reliability.</p>
+        </div>
+        <div>
+          <h2>Storefront</h2>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="catalog.html">Hardware Catalog</a></li>
+            <li><a href="pricing.html">Build Pricing</a></li>
+            <li><a href="gallery.html">Build Gallery</a></li>
+            <li><a href="news.html">Hardware News</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Client Care</h2>
+          <ul class="footer-links">
+            <li><a href="booking.html">Request a Custom Build</a></li>
+            <li><a href="faq.html">Frequently Asked Questions</a></li>
+            <li><a href="support.html">Support &amp; Accessibility</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="about.html">About CoreCraft PC</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 CoreCraft PC &mdash; CS3810 Web Development Project</span>
+        <span>Umm Al-Qura University &bull; College of Computing</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

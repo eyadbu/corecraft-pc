@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<!--
+  File: pricing.html
+  Team Member: Meshal (Member 2)
+  Course: CS3810: Web Development - Lab 8 (Course Project: CoreCraft PC)
+  Description:
+    Transparent build-tier cards and interactive semantic HTML pricing table
+    covering all CoreCraft PC systems, component upgrade bundles, calibrated
+    displays/gear, and workshop assembly services. Features real-time table
+    filtering, multi-column sorting, live 15% KSA VAT / Ex-VAT recalculation,
+    and an interactive multi-row quote builder in <tfoot>.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compare CoreCraft PC custom build tiers, component bundle prices, OLED display suites, and workshop assembly rates in SAR with live 15% VAT toggle.">
+  <title>Build Pricing &amp; Matrix | CoreCraft PC</title>
+  <link rel="icon" type="image/svg+xml" href="images/corecraft-logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/media.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="js/interactive.js" defer></script>
+  <script src="js/filter.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-bar">
+        <a href="index.html" class="brand-logo">
+          <img src="images/corecraft-logo.svg" alt="" width="30" height="30" class="brand-mark" aria-hidden="true">
+          <span>Core<span class="brand-accent">Craft</span> PC</span>
+        </a>
+        <p class="brand-tagline">Bespoke Rigs &bull; Workstations &bull; Desk Hardware</p>
+      </div>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="catalog.html">Catalog</a></li>
+          <li><a href="pricing.html" aria-current="page">Pricing</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="booking.html">Custom Build</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <div class="container">
+      <section class="page-hero" aria-labelledby="pricing-page-title">
+        <p class="eyebrow">Transparent SAR Rate Sheet &bull; 2026 Schedule</p>
+        <h1 id="pricing-page-title">Build Tiers &amp; Itemized Pricing Matrix</h1>
+        <p class="lead">
+          No opaque markup bundles. Review our three flagship desktop tiers below, or search, filter, sort, and select individual line items inside the full rate table—with instant switching between 15% VAT-inclusive retail prices and ex-VAT corporate/lab figures.
+        </p>
+      </section>
+
+      <ul class="assurance-strip" aria-label="CoreCraft pricing commitments">
+        <li>
+          <span class="assurance-value">0 SAR Hidden Fees</span>
+          <span class="assurance-label">Itemized parts &amp; bench invoice</span>
+        </li>
+        <li>
+          <span class="assurance-value">15% KSA VAT</span>
+          <span class="assurance-label">Live inclusive / ex-VAT toggle</span>
+        </li>
+        <li>
+          <span class="assurance-value">2-Year Local</span>
+          <span class="assurance-label">Workshop parts &amp; labor warranty</span>
+        </li>
+        <li>
+          <span class="assurance-value">7-Day Price Lock</span>
+          <span class="assurance-label">Guaranteed on written build quotes</span>
+        </li>
+      </ul>
+
+      <!-- Signature Build Tier Cards -->
+      <section class="tier-section" aria-labelledby="tiers-heading">
+        <div class="section-header-row">
+          <h2 id="tiers-heading" class="section-heading">Signature Desktop Build Tiers</h2>
+          <a href="gallery.html" class="btn-ghost">Inspect Completed Photos in Gallery &rarr;</a>
+        </div>
+
+        <div class="tier-grid">
+          <!-- Tier 1 -->
+          <article class="tier-card">
+            <div class="tier-header-top">
+              <span class="tier-code">Tier 01 &bull; Compact SFF</span>
+              <span class="category-badge">1080p / 1440p</span>
+            </div>
+            <h3 class="tier-title">Era 10L Studio Core</h3>
+            <p class="tier-subtitle">Whisper-quiet 10.4-liter aluminum &amp; walnut Mini-ITX desktop for compact engineering, coding, and 1440p gaming desks.</p>
+            <div class="tier-price-box">
+              <span class="tier-price-amount js-vat-price" data-inc-price="4850">4,850 SAR</span>
+              <span class="tier-price-note js-vat-label">15% VAT Included</span>
+            </div>
+            <ul class="tier-features">
+              <li><span class="tier-check" aria-hidden="true">&#10003;</span><span>Intel Core Ultra 5 + GeForce RTX 5060 Ti 16GB</span></li>
+              <li><span class="tier-check" aria-hidden="true">&#10003;</span><span>32GB DDR5-5600 Low-Profile &amp; 1TB Gen4 NVMe</span></li>
+              <li><span class="tier-check" aria-hidden="true">&#10003;</span><span>750W 80+ Gold SFX Modular Supply (25 dBA idle)</span></li>
+              <li><span class="tier-check" aria-hidden="true">&#10003;</span><span>60-minute thermal burn-in &amp; 2-year local warranty</span></li>
+            </ul>
+            <div class="tier-actions">
+              <a href="booking.html?build=Era%2010L%20Compact%20ITX" class="btn-secondary btn-block">Book Era 10L Tier</a>
+              <button type="button" class="btn-ghost btn-block js-tier-filter-btn" data-tier-query="ITX">Show in Table &darr;</button>
+            </div>
+          </article>
+
+          <!-- Tier 2 (Featured) -->
+          <article class="tier-card is-featured">
+            <div class="tier-header-top">
+              <span class="tier-code">Tier 02 &bull; Atelier Flagship</span>
+              <span class="tier-ribbon">Most Popular</span>
+            </div>
+            <h3 class="tier-title">Northline Obsidian 1440p/4K</h3>
+            <p class="tier-subtitle">Balanced high-refresh 1440p/4K gaming and creator tower housed in our walnut-slatted 45L chassis with ProArt graphics.</p>
+            <div class="tier-price-box">
+              <span class="tier-price-amount js-vat-price" data-inc-price="7499">7,499 SAR</span>
+              <span class="tier-price-note js-vat-label">15% VAT Included</span>
+            </div>
+            <ul class="tier-features">
+              <li><span class="tier-check" aria-hidden="true">&#10003;</span><span>Intel Core Ultra 7 + ASUS ProArt RTX 5070 Ti 16GB</span></li>
+              <li><span class="tier-check" aria-hidden="true">&#10003;</span><span>32GB Corsair Dominator DDR5-6000 &amp; 2TB Gen4 SSD</span></li>
+              <li><span class="tier-check" aria-hidden="true">&#10003;</span><span>CoreCraft Liquid AIO + 850W ATX 3.1 Gold (28 dBA)</span></li>
+              <li><span class="tier-check" aria-hidden="true">&#10003;</span><span>BIOS XMP/EXPO tuned + priority 2&ndash;3 day dispatch</span></li>
+            </ul>
+            <div class="tier-actions">
+              <a href="booking.html?build=Northline%20Obsidian" class="btn-primary btn-block">Configure Northline Tier</a>
+              <button type="button" class="btn-ghost btn-block js-tier-filter-btn" data-tier-query="5070">Show in Table &darr;</button>
+            </div>
+          </article>
+
+          <!-- Tier 3 -->
+          <article class="tier-card">
+            <div class="tier-header-top">
+              <span class="tier-code">Tier 03 &bull; Compute Pro</span>
+              <span class="category-badge">AI &amp; 8K Render</span>
+            </div>
+            <h3 class="tier-title">Monolith Dual-GPU Pro</h3>
+            <p class="tier-subtitle">Zero-RGB 64-liter workstation engineered for sustained multi-GPU AI workloads, simulation, and heavy 3D production.</p>
+            <div class="tier-price-box">
+              <span class="tier-price-amount js-vat-price" data-inc-price="21900">21,900 SAR</span>
+              <span class="tier-price-note js-vat-label">15% VAT Included</span>
+            </div>
+            <ul class="tier-features">
+              <li><span class="tier-check" aria-hidden="true">&#10003;</span><span>AMD Ryzen 9 9950X (16C) + Dual RTX 5090 (64GB VRAM)</span></li>
+              <li><span class="tier-check" aria-hidden="true">&#10003;</span><span>128GB ECC-Ready DDR5 &amp; 4TB PCIe 5.0 NVMe</span></li>
+              <li><span class="tier-check" aria-hidden="true">&#10003;</span><span>1600W 80+ Titanium ATX 3.1 + Dual-Tower Air Cooling</span></li>
+              <li><span class="tier-check" aria-hidden="true">&#10003;</span><span>Extended 4-hour multi-GPU thermal soak report</span></li>
+            </ul>
+            <div class="tier-actions">
+              <a href="booking.html?build=Monolith%20Dual-GPU%20Pro" class="btn-secondary btn-block">Request Workstation Quote</a>
+              <button type="button" class="btn-ghost btn-block js-tier-filter-btn" data-tier-query="9950X">Show in Table &darr;</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Interactive Table Controls -->
+      <section id="pricing-matrix-section" aria-labelledby="pricing-matrix-heading">
+        <div class="section-header-row">
+          <h2 id="pricing-matrix-heading" class="section-heading">Complete Hardware &amp; Workshop Rate Table</h2>
+          <a href="catalog.html" class="btn-ghost">View Studio Product Cards &rarr;</a>
+        </div>
+
+        <div class="controls-panel" role="region" aria-label="Pricing table search and filters">
+          <form id="pricing-search-form" class="catalog-search-form" novalidate>
+            <label for="pricing-search" class="search-label">Filter Pricing Table Instantly</label>
+            <div class="search-input-row">
+              <input
+                type="search"
+                id="pricing-search"
+                name="q"
+                class="search-input"
+                maxlength="85"
+                placeholder="Search table by item, GPU, service, turnaround, or SKU..."
+                aria-describedby="pricing-search-error">
+              <button type="submit" class="btn-primary">Filter Table</button>
+              <button type="button" id="pricing-clear" class="btn-secondary">Reset</button>
+            </div>
+            <div id="pricing-suggestions" class="search-suggestions" role="group" aria-label="Quick table filter chips">
+              <span class="suggestions-label">Quick filters:</span>
+              <button type="button" class="chip-btn" data-query="RTX 5070">RTX 5070</button>
+              <button type="button" class="chip-btn" data-query="9950X">9950X</button>
+              <button type="button" class="chip-btn" data-query="Assembly">Assembly</button>
+              <button type="button" class="chip-btn" data-query="OLED">OLED</button>
+              <button type="button" class="chip-btn" data-query="Same Day">Same Day</button>
+            </div>
+            <p id="pricing-search-error" class="search-error" role="alert" hidden></p>
+          </form>
+
+          <p class="controls-label" id="pricing-filter-label">Line-Item Category</p>
+          <div class="filter-toolbar" data-filter-group="pricing" role="group" aria-labelledby="pricing-filter-label">
+            <button type="button" class="filter-btn is-active" data-filter="all" data-label="All Line Items" aria-pressed="true">
+              All Line Items <span class="filter-count">(14)</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="builds" data-label="Complete Builds" aria-pressed="false">
+              Complete Builds <span class="filter-count">(4)</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="bundles" data-label="Component Bundles" aria-pressed="false">
+              Component Bundles <span class="filter-count">(4)</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="gear" data-label="Displays &amp; Gear" aria-pressed="false">
+              Displays &amp; Gear <span class="filter-count">(4)</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="services" data-label="Workshop Services" aria-pressed="false">
+              Workshop Services <span class="filter-count">(2)</span>
+            </button>
+          </div>
+
+          <div class="filter-selects-row">
+            <div class="filter-selects-group">
+              <div class="filter-field">
+                <label for="pricing-budget" class="sort-label">Maximum Line Price</label>
+                <select id="pricing-budget" class="sort-select" name="budget">
+                  <option value="all">No Price Limit</option>
+                  <option value="1500">Up to 1,500 SAR</option>
+                  <option value="4500">Up to 4,500 SAR</option>
+                  <option value="8000">Up to 8,000 SAR</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="view-mode-field">
+              <span class="sort-label" id="pricing-vat-label">Tax Display Mode</span>
+              <div id="pricing-vat-toggle" class="btn-group" role="group" aria-labelledby="pricing-vat-label">
+                <button type="button" class="btn-segment is-active" data-vat="inc" aria-pressed="true">15% VAT Included</button>
+                <button type="button" class="btn-segment" data-vat="ex" aria-pressed="false">Ex-VAT Base</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls-footer-row">
+            <p id="pricing-status" class="status-message" aria-live="polite">
+              Showing 14 of 14 line items &mdash; All Line Items (15% VAT Included)
+            </p>
+            <p class="status-hint">Click column headers to sort, or press &ldquo;+ Quote&rdquo; to sum custom rows in the table footer.</p>
+          </div>
+        </div>
+
+        <!-- Live Selected Rows Quote Tray -->
+        <div id="pricing-estimate" class="estimate-tray" role="region" aria-labelledby="pricing-estimate-heading" hidden>
+          <div class="estimate-tray-top">
+            <div class="estimate-heading-group">
+              <p id="pricing-estimate-heading" class="estimate-eyebrow">Selected Table Quote Builder</p>
+              <p id="pricing-estimate-summary" class="estimate-summary-text" aria-live="polite">0 line items selected</p>
+            </div>
+            <div class="estimate-total-group">
+              <div class="estimate-price-stack">
+                <span id="pricing-estimate-total" class="estimate-total-value">0 SAR</span>
+                <span id="pricing-estimate-vat" class="estimate-vat-caption">Includes 15% KSA VAT</span>
+              </div>
+              <div class="estimate-actions">
+                <a id="pricing-estimate-cta" href="booking.html" class="btn-primary btn-sm">Proceed with Quote</a>
+                <button type="button" id="pricing-estimate-clear" class="btn-ghost btn-sm">Clear Selection</button>
+              </div>
+            </div>
+          </div>
+          <ul id="pricing-estimate-pills" class="estimate-pills" aria-label="Selected pricing rows"></ul>
+        </div>
+
+        <p class="table-scroll-hint">Swipe horizontally on narrow screens to view all pricing columns &rarr;</p>
+
+        <!-- Semantic Accessible HTML Pricing Table -->
+        <div class="table-card">
+          <div class="table-scroll-wrap" tabindex="0" role="region" aria-labelledby="pricing-table-caption">
+            <table id="pricing-table" class="data-table">
+              <caption id="pricing-table-caption" class="table-caption">
+                <strong>2026 CoreCraft PC Official Price Schedule</strong>
+                <span id="pricing-caption-vat">&mdash; All prices in Saudi Riyals (SAR), 15% VAT included.</span>
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col" aria-sort="none">
+                    <button type="button" class="table-sort-btn" data-sort-key="title">
+                      Configuration <span class="sort-indicator" aria-hidden="true">&#8597;</span>
+                    </button>
+                  </th>
+                  <th scope="col" aria-sort="none">
+                    <button type="button" class="table-sort-btn" data-sort-key="category">
+                      Category <span class="sort-indicator" aria-hidden="true">&#8597;</span>
+                    </button>
+                  </th>
+                  <th scope="col">Core Specifications</th>
+                  <th scope="col" aria-sort="none">
+                    <button type="button" class="table-sort-btn" data-sort-key="turnaround">
+                      Lead Time <span class="sort-indicator" aria-hidden="true">&#8597;</span>
+                    </button>
+                  </th>
+                  <th scope="col">Availability</th>
+                  <th scope="col" class="col-num" aria-sort="none">
+                    <button type="button" class="table-sort-btn" data-sort-key="price">
+                      Price (SAR) <span class="sort-indicator" aria-hidden="true">&#8597;</span>
+                    </button>
+                  </th>
+                  <th scope="col" class="col-action">Quote</th>
+                </tr>
+              </thead>
+              <tbody id="pricing-tbody">
+                <!-- Row 1 -->
+                <tr
+                  class="pricing-row"
+                  data-id="pr-01"
+                  data-order="1"
+                  data-category="builds"
+                  data-category-label="Complete Build"
+                  data-title="Era 10L Compact ITX Desktop"
+                  data-turnaround-days="3"
+                  data-inc-price="4850"
+                  data-keywords="sff mini itx compact core ultra 5 rtx 5060 ti 16gb 32gb ddr5 1tb walnut 25 dba">
+                  <th scope="row">
+                    <span class="row-item-title">Era 10L Compact ITX Desktop</span>
+                    <span class="row-item-sku">CC-SYS-03 &bull; 2-Yr Local Warranty</span>
+                  </th>
+                  <td><span class="category-badge">Complete Build</span></td>
+                  <td class="cell-specs">Core Ultra 5, RTX 5060 Ti 16GB, 32GB DDR5-5600, 1TB Gen4 SSD, 750W SFX, 10.4L Walnut/Aluminum</td>
+                  <td class="cell-mono">2&ndash;3 Business Days</td>
+                  <td><span class="stock-badge stock-in">In Stock</span></td>
+                  <td class="col-num">
+                    <span class="cell-price-main js-row-price">4,850 SAR</span>
+                    <span class="cell-price-sub js-row-vat">inc. 15% VAT</span>
+                  </td>
+                  <td class="col-action">
+                    <button type="button" class="btn-outline-accent btn-sm js-quote-row-btn" data-quote-id="pr-01" aria-pressed="false">+ Quote</button>
+                  </td>
+                </tr>
+
+                <!-- Row 2 -->
+                <tr
+                  class="pricing-row"
+                  data-id="pr-02"
+                  data-order="2"
+                  data-category="builds"
+                  data-category-label="Complete Build"
+                  data-title="Chalk Studio Panoramic Rig"
+                  data-turnaround-days="3"
+                  data-inc-price="6899"
+                  data-keywords="gaming rig white dual chamber ryzen 7 9800x3d gigabyte aero rtx 5070 12gb 32gb trident z5 2tb">
+                  <th scope="row">
+                    <span class="row-item-title">Chalk Studio Panoramic Rig</span>
+                    <span class="row-item-sku">CC-SYS-02 &bull; 2-Yr Local Warranty</span>
+                  </th>
+                  <td><span class="category-badge">Complete Build</span></td>
+                  <td class="cell-specs">Ryzen 7 9800X3D, AERO RTX 5070 12GB, 32GB Trident Z5 DDR5, 2TB Gen4 SSD, 360mm White AIO</td>
+                  <td class="cell-mono">2&ndash;3 Business Days</td>
+                  <td><span class="stock-badge stock-in">In Stock</span></td>
+                  <td class="col-num">
+                    <span class="cell-price-main js-row-price">6,899 SAR</span>
+                    <span class="cell-price-sub js-row-vat">inc. 15% VAT</span>
+                  </td>
+                  <td class="col-action">
+                    <button type="button" class="btn-outline-accent btn-sm js-quote-row-btn" data-quote-id="pr-02" aria-pressed="false">+ Quote</button>
+                  </td>
+                </tr>
+
+                <!-- Row 3 -->
+                <tr
+                  class="pricing-row"
+                  data-id="pr-03"
+                  data-order="3"
+                  data-category="builds"
+                  data-category-label="Complete Build"
+                  data-title="Northline Obsidian Mid-Tower"
+                  data-turnaround-days="3"
+                  data-inc-price="7499"
+                  data-keywords="flagship gaming rig core ultra 7 proart rtx 5070 ti 16gb 32gb dominator ddr5 2tb walnut 28 dba">
+                  <th scope="row">
+                    <span class="row-item-title">Northline Obsidian Mid-Tower</span>
+                    <span class="row-item-sku">CC-SYS-01 &bull; 2-Yr Local Warranty</span>
+                  </th>
+                  <td><span class="category-badge">Complete Build</span></td>
+                  <td class="cell-specs">Core Ultra 7, ASUS ProArt RTX 5070 Ti 16GB, 32GB Dominator DDR5, 2TB Gen4 SSD, 850W ATX 3.1</td>
+                  <td class="cell-mono">2&ndash;3 Business Days</td>
+                  <td><span class="stock-badge stock-in">In Stock</span></td>
+                  <td class="col-num">
+                    <span class="cell-price-main js-row-price">7,499 SAR</span>
+                    <span class="cell-price-sub js-row-vat">inc. 15% VAT</span>
+                  </td>
+                  <td class="col-action">
+                    <button type="button" class="btn-outline-accent btn-sm js-quote-row-btn" data-quote-id="pr-03" aria-pressed="false">+ Quote</button>
+                  </td>
+                </tr>
+
+                <!-- Row 4 -->
+                <tr
+                  class="pricing-row"
+                  data-id="pr-04"
+                  data-order="4"
+                  data-category="builds"
+                  data-category-label="Complete Build"
+                  data-title="Monolith Dual-GPU Pro Workstation"
+                  data-turnaround-days="5"
+                  data-inc-price="21900"
+                  data-keywords="workstation ai blender 8k ryzen 9 9950x dual rtx 5090 64gb vram 128gb ddr5 4tb gen5 1600w titanium">
+                  <th scope="row">
+                    <span class="row-item-title">Monolith Dual-GPU Pro Workstation</span>
+                    <span class="row-item-sku">CC-SYS-04 &bull; 2-Yr Local Warranty</span>
+                  </th>
+                  <td><span class="category-badge">Complete Build</span></td>
+                  <td class="cell-specs">Ryzen 9 9950X (16C), Dual RTX 5090 (64GB VRAM), 128GB DDR5, 4TB Gen5 SSD, 1600W Titanium</td>
+                  <td class="cell-mono">4&ndash;5 Business Days</td>
+                  <td><span class="stock-badge stock-order">Built to Order</span></td>
+                  <td class="col-num">
+                    <span class="cell-price-main js-row-price">21,900 SAR</span>
+                    <span class="cell-price-sub js-row-vat">inc. 15% VAT</span>
+                  </td>
+                  <td class="col-action">
+                    <button type="button" class="btn-outline-accent btn-sm js-quote-row-btn" data-quote-id="pr-04" aria-pressed="false">+ Quote</button>
+                  </td>
+                </tr>
+
+                <!-- Row 5 -->
+                <tr
+                  class="pricing-row"
+                  data-id="pr-05"
+                  data-order="5"
+                  data-category="bundles"
+                  data-category-label="Component Bundle"
+                  data-title="ProArt GeForce RTX 5070 Ti 16GB OC"
+                  data-turnaround-days="1"
+                  data-inc-price="3899"
+                  data-keywords="gpu graphics card nvidia rtx 5070 ti 16gb gddr7 proart dlss 4 sff">
+                  <th scope="row">
+                    <span class="row-item-title">ProArt GeForce RTX 5070 Ti 16GB OC</span>
+                    <span class="row-item-sku">CC-GPU-05 &bull; 3-Yr Mfg. Warranty</span>
+                  </th>
+                  <td><span class="category-badge">Component</span></td>
+                  <td class="cell-specs">16GB GDDR7, 2.5-Slot 300 mm Obsidian/Bronze Shroud, Axial-Tech 0dB Fans, ATX 3.1 Adapter</td>
+                  <td class="cell-mono">Next-Day Dispatch</td>
+                  <td><span class="stock-badge stock-in">In Stock</span></td>
+                  <td class="col-num">
+                    <span class="cell-price-main js-row-price">3,899 SAR</span>
+                    <span class="cell-price-sub js-row-vat">inc. 15% VAT</span>
+                  </td>
+                  <td class="col-action">
+                    <button type="button" class="btn-outline-accent btn-sm js-quote-row-btn" data-quote-id="pr-05" aria-pressed="false">+ Quote</button>
+                  </td>
+                </tr>
+
+                <!-- Row 6 -->
+                <tr
+                  class="pricing-row"
+                  data-id="pr-06"
+                  data-order="6"
+                  data-category="bundles"
+                  data-category-label="Component Bundle"
+                  data-title="Ryzen 9 9950X + X870E Creator Bundle"
+                  data-turnaround-days="1"
+                  data-inc-price="4250"
+                  data-keywords="cpu motherboard processor amd ryzen 9 9950x x870e am5 usb4 wifi 7 bios">
+                  <th scope="row">
+                    <span class="row-item-title">Ryzen 9 9950X + X870E Creator Bundle</span>
+                    <span class="row-item-sku">CC-CPU-06 &bull; BIOS Pre-Updated</span>
+                  </th>
+                  <td><span class="category-badge">Component</span></td>
+                  <td class="cell-specs">16-Core Ryzen 9 9950X + X870E Creator ATX Board, Dual USB4 40Gbps, 10GbE + Wi-Fi 7</td>
+                  <td class="cell-mono">Next-Day Dispatch</td>
+                  <td><span class="stock-badge stock-in">In Stock</span></td>
+                  <td class="col-num">
+                    <span class="cell-price-main js-row-price">4,250 SAR</span>
+                    <span class="cell-price-sub js-row-vat">inc. 15% VAT</span>
+                  </td>
+                  <td class="col-action">
+                    <button type="button" class="btn-outline-accent btn-sm js-quote-row-btn" data-quote-id="pr-06" aria-pressed="false">+ Quote</button>
+                  </td>
+                </tr>
+
+                <!-- Row 7 -->
+                <tr
+                  class="pricing-row"
+                  data-id="pr-07"
+                  data-order="7"
+                  data-category="bundles"
+                  data-category-label="Component Bundle"
+                  data-title="64GB DDR5-6000 + 2TB Gen5 NVMe Kit"
+                  data-turnaround-days="1"
+                  data-inc-price="1690"
+                  data-keywords="memory ram ssd storage 64gb ddr5 6000 cl30 2tb pcie 5.0 nvme expo xmp">
+                  <th scope="row">
+                    <span class="row-item-title">64GB DDR5-6000 + 2TB Gen5 NVMe Kit</span>
+                    <span class="row-item-sku">CC-MEM-07 &bull; Lifetime RAM / 5-Yr SSD</span>
+                  </th>
+                  <td><span class="category-badge">Component</span></td>
+                  <td class="cell-specs">2&times;32GB DDR5-6000 CL30 Brass-Bar Modules + 2TB PCIe 5.0 Heatsink NVMe (12,400 MB/s)</td>
+                  <td class="cell-mono">Next-Day Dispatch</td>
+                  <td><span class="stock-badge stock-in">In Stock</span></td>
+                  <td class="col-num">
+                    <span class="cell-price-main js-row-price">1,690 SAR</span>
+                    <span class="cell-price-sub js-row-vat">inc. 15% VAT</span>
+                  </td>
+                  <td class="col-action">
+                    <button type="button" class="btn-outline-accent btn-sm js-quote-row-btn" data-quote-id="pr-07" aria-pressed="false">+ Quote</button>
+                  </td>
+                </tr>
+
+                <!-- Row 8 -->
+                <tr
+                  class="pricing-row"
+                  data-id="pr-08"
+                  data-order="8"
+                  data-category="bundles"
+                  data-category-label="Component Bundle"
+                  data-title="CoreCraft 360 AIO + 1000W ATX 3.1 Kit"
+                  data-turnaround-days="1"
+                  data-inc-price="1450"
+                  data-keywords="cooling liquid aio 360mm psu power supply 1000w gold atx 3.1 braided">
+                  <th scope="row">
+                    <span class="row-item-title">CoreCraft 360 AIO + 1000W ATX 3.1 Kit</span>
+                    <span class="row-item-sku">CC-PWR-08 &bull; 6-Yr AIO / 10-Yr PSU</span>
+                  </th>
+                  <td><span class="category-badge">Component</span></td>
+                  <td class="cell-specs">360mm Brass-Bezel Stealth Liquid Cooler (22 dBA) + 1000W 80+ Gold Native 12V-2x6 Modular PSU</td>
+                  <td class="cell-mono">Next-Day Dispatch</td>
+                  <td><span class="stock-badge stock-in">In Stock</span></td>
+                  <td class="col-num">
+                    <span class="cell-price-main js-row-price">1,450 SAR</span>
+                    <span class="cell-price-sub js-row-vat">inc. 15% VAT</span>
+                  </td>
+                  <td class="col-action">
+                    <button type="button" class="btn-outline-accent btn-sm js-quote-row-btn" data-quote-id="pr-08" aria-pressed="false">+ Quote</button>
+                  </td>
+                </tr>
+
+                <!-- Row 9 -->
+                <tr
+                  class="pricing-row"
+                  data-id="pr-09"
+                  data-order="9"
+                  data-category="gear"
+                  data-category-label="Displays & Gear"
+                  data-title="Northline Walnut Mid-Tower Chassis"
+                  data-turnaround-days="1"
+                  data-inc-price="899"
+                  data-keywords="case chassis mid tower walnut graphite atx airflow usb-c">
+                  <th scope="row">
+                    <span class="row-item-title">Northline Walnut Mid-Tower Chassis</span>
+                    <span class="row-item-sku">CC-CAS-09 &bull; 2-Yr Chassis Warranty</span>
+                  </th>
+                  <td><span class="category-badge">Displays &amp; Gear</span></td>
+                  <td class="cell-specs">45L ATX Mid-Tower, Oiled American Walnut Front Slats, Smoked Glass, 2&times; 140mm PWM Fans</td>
+                  <td class="cell-mono">Next-Day Dispatch</td>
+                  <td><span class="stock-badge stock-limited">Low Stock</span></td>
+                  <td class="col-num">
+                    <span class="cell-price-main js-row-price">899 SAR</span>
+                    <span class="cell-price-sub js-row-vat">inc. 15% VAT</span>
+                  </td>
+                  <td class="col-action">
+                    <button type="button" class="btn-outline-accent btn-sm js-quote-row-btn" data-quote-id="pr-09" aria-pressed="false">+ Quote</button>
+                  </td>
+                </tr>
+
+                <!-- Row 10 -->
+                <tr
+                  class="pricing-row"
+                  data-id="pr-10"
+                  data-order="10"
+                  data-category="gear"
+                  data-category-label="Displays & Gear"
+                  data-title="Tactile 75% Desk Gear Kit"
+                  data-turnaround-days="1"
+                  data-inc-price="1199"
+                  data-keywords="keyboard mouse headphones deskmat 75% mechanical walnut wrist rest 54g wireless">
+                  <th scope="row">
+                    <span class="row-item-title">Tactile 75% Desk Gear Kit</span>
+                    <span class="row-item-sku">CC-KIT-12 &bull; 2-Yr Local Warranty</span>
+                  </th>
+                  <td><span class="category-badge">Displays &amp; Gear</span></td>
+                  <td class="cell-specs">75% Gasket Aluminum Keyboard, Walnut Rest, 54g Brass-Wheel Wireless Mouse, Headset &amp; XL Felt Mat</td>
+                  <td class="cell-mono">Next-Day Dispatch</td>
+                  <td><span class="stock-badge stock-in">In Stock</span></td>
+                  <td class="col-num">
+                    <span class="cell-price-main js-row-price">1,199 SAR</span>
+                    <span class="cell-price-sub js-row-vat">inc. 15% VAT</span>
+                  </td>
+                  <td class="col-action">
+                    <button type="button" class="btn-outline-accent btn-sm js-quote-row-btn" data-quote-id="pr-10" aria-pressed="false">+ Quote</button>
+                  </td>
+                </tr>
+
+                <!-- Row 11 -->
+                <tr
+                  class="pricing-row"
+                  data-id="pr-11"
+                  data-order="11"
+                  data-category="gear"
+                  data-category-label="Displays & Gear"
+                  data-title="Atelier 27-Inch 1440p 240Hz OLED"
+                  data-turnaround-days="1"
+                  data-inc-price="2799"
+                  data-keywords="monitor display screen 27 inch 1440p 240hz oled calibrated usb-c kvm">
+                  <th scope="row">
+                    <span class="row-item-title">Atelier 27-Inch 1440p 240Hz OLED</span>
+                    <span class="row-item-sku">CC-MON-10 &bull; 3-Yr Panel Coverage</span>
+                  </th>
+                  <td><span class="category-badge">Displays &amp; Gear</span></td>
+                  <td class="cell-specs">27&quot; QHD Matte WOLED, 240Hz / 0.03ms, Factory Delta E &lt; 2 Report, 90W USB-C &amp; HDMI 2.1</td>
+                  <td class="cell-mono">Next-Day Dispatch</td>
+                  <td><span class="stock-badge stock-in">In Stock</span></td>
+                  <td class="col-num">
+                    <span class="cell-price-main js-row-price">2,799 SAR</span>
+                    <span class="cell-price-sub js-row-vat">inc. 15% VAT</span>
+                  </td>
+                  <td class="col-action">
+                    <button type="button" class="btn-outline-accent btn-sm js-quote-row-btn" data-quote-id="pr-11" aria-pressed="false">+ Quote</button>
+                  </td>
+                </tr>
+
+                <!-- Row 12 -->
+                <tr
+                  class="pricing-row"
+                  data-id="pr-12"
+                  data-order="12"
+                  data-category="gear"
+                  data-category-label="Displays & Gear"
+                  data-title="Atelier Dual 27-Inch Desk Suite"
+                  data-turnaround-days="2"
+                  data-inc-price="3699"
+                  data-keywords="full setup dual monitor 27 inch oled ips walnut desk 160x75 clamp arm bias light">
+                  <th scope="row">
+                    <span class="row-item-title">Atelier Dual 27-Inch Desk Suite</span>
+                    <span class="row-item-sku">CC-SET-11 &bull; Complete Workspace</span>
+                  </th>
+                  <td><span class="category-badge">Displays &amp; Gear</span></td>
+                  <td class="cell-specs">27&quot; 240Hz OLED + 27&quot; IPS Companion, Single-Clamp Dual Arm, 160&times;75 cm Walnut Top, 2700K Light</td>
+                  <td class="cell-mono">1&ndash;2 Business Days</td>
+                  <td><span class="stock-badge stock-in">In Stock</span></td>
+                  <td class="col-num">
+                    <span class="cell-price-main js-row-price">3,699 SAR</span>
+                    <span class="cell-price-sub js-row-vat">inc. 15% VAT</span>
+                  </td>
+                  <td class="col-action">
+                    <button type="button" class="btn-outline-accent btn-sm js-quote-row-btn" data-quote-id="pr-12" aria-pressed="false">+ Quote</button>
+                  </td>
+                </tr>
+
+                <!-- Row 13 (Workshop Service) -->
+                <tr
+                  class="pricing-row"
+                  data-id="pr-13"
+                  data-order="13"
+                  data-category="services"
+                  data-category-label="Workshop Service"
+                  data-title="BYOP Precision Assembly & Burn-In"
+                  data-turnaround-days="2"
+                  data-inc-price="450"
+                  data-keywords="service labor assembly bring your own parts byop cable management bios burn in stress test">
+                  <th scope="row">
+                    <span class="row-item-title">BYOP Precision Assembly &amp; Burn-In</span>
+                    <span class="row-item-sku">CC-SRV-01 &bull; Workshop Bench Service</span>
+                  </th>
+                  <td><span class="category-badge">Workshop Service</span></td>
+                  <td class="cell-specs">Full chassis assembly (up to 2 client-supplied parts), combed cable routing, BIOS update &amp; 60-min stress log</td>
+                  <td class="cell-mono">1&ndash;2 Business Days</td>
+                  <td><span class="stock-badge stock-in">Open Slots</span></td>
+                  <td class="col-num">
+                    <span class="cell-price-main js-row-price">450 SAR</span>
+                    <span class="cell-price-sub js-row-vat">inc. 15% VAT</span>
+                  </td>
+                  <td class="col-action">
+                    <button type="button" class="btn-outline-accent btn-sm js-quote-row-btn" data-quote-id="pr-13" aria-pressed="false">+ Quote</button>
+                  </td>
+                </tr>
+
+                <!-- Row 14 (Workshop Service) -->
+                <tr
+                  class="pricing-row"
+                  data-id="pr-14"
+                  data-order="14"
+                  data-category="services"
+                  data-category-label="Workshop Service"
+                  data-title="Acoustic Fan Curve, BIOS & Thermal Tune-Up"
+                  data-turnaround-days="0.5"
+                  data-inc-price="240"
+                  data-keywords="service maintenance thermal paste repaste dust clean bios xmp expo quiet acoustic same day">
+                  <th scope="row">
+                    <span class="row-item-title">Acoustic Fan Curve, BIOS &amp; Thermal Tune-Up</span>
+                    <span class="row-item-sku">CC-SRV-02 &bull; Same-Day Bench Slot</span>
+                  </th>
+                  <td><span class="category-badge">Workshop Service</span></td>
+                  <td class="cell-specs">Ultrasonic dust filter clean, phase-change TIM re-paste, BIOS flash, XMP/EXPO &amp; 25&ndash;28 dBA curve calibration</td>
+                  <td class="cell-mono">Same Day (4 Hrs)</td>
+                  <td><span class="stock-badge stock-in">Same Day</span></td>
+                  <td class="col-num">
+                    <span class="cell-price-main js-row-price">240 SAR</span>
+                    <span class="cell-price-sub js-row-vat">inc. 15% VAT</span>
+                  </td>
+                  <td class="col-action">
+                    <button type="button" class="btn-outline-accent btn-sm js-quote-row-btn" data-quote-id="pr-14" aria-pressed="false">+ Quote</button>
+                  </td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row" id="pricing-tfoot-label">Visible Matrix Summary</th>
+                  <td colspan="4" id="pricing-tfoot-detail" class="tfoot-summary-detail">
+                    Showing all 14 line items &mdash; Select &ldquo;+ Quote&rdquo; on any rows to calculate a combined total.
+                  </td>
+                  <td id="pricing-tfoot-price" class="col-num tfoot-total-price">240 &ndash; 21,900 SAR</td>
+                  <td class="col-action">
+                    <a id="pricing-tfoot-cta" href="booking.html" class="btn-primary btn-sm">Book Build</a>
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <div id="pricing-empty" class="empty-state" role="status" hidden>
+          <p>
+            No pricing rows matched<span id="pricing-empty-query"></span>. Reset filters to restore the full 14-item schedule or request a custom quotation.
+          </p>
+          <div class="empty-actions">
+            <button type="button" id="pricing-empty-reset" class="btn-secondary">Restore All 14 Rows</button>
+            <a href="contact.html" class="btn-primary">Ask Our Pricing Desk</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-banner" aria-labelledby="pricing-cta-heading">
+        <div>
+          <h2 id="pricing-cta-heading">Planning a Multi-Seat Studio, Lab, or Custom Loop?</h2>
+          <p>
+            University labs, architecture offices, and multi-rig orders of three or more desktops qualify for volume SAR pricing and dedicated bench scheduling.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a href="booking.html" class="btn-primary">Submit Custom Build Request</a>
+          <a href="contact.html" class="btn-secondary">Request Volume Quotation</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>CoreCraft PC</h2>
+          <p>Hand-built gaming systems, quiet creator workstations, and tactile desk gear engineered for clean thermals and long-term reliability.</p>
+        </div>
+        <div>
+          <h2>Storefront</h2>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="catalog.html">Hardware Catalog</a></li>
+            <li><a href="pricing.html">Build Pricing</a></li>
+            <li><a href="gallery.html">Build Gallery</a></li>
+            <li><a href="news.html">Hardware News</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Client Care</h2>
+          <ul class="footer-links">
+            <li><a href="booking.html">Request a Custom Build</a></li>
+            <li><a href="faq.html">Frequently Asked Questions</a></li>
+            <li><a href="support.html">Support &amp; Accessibility</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="about.html">About CoreCraft PC</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 CoreCraft PC &mdash; CS3810 Web Development Project</span>
+        <span>Umm Al-Qura University &bull; College of Computing</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

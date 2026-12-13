@@ -88,3 +88,18 @@ no embedded text overlays or watermarks, warm 2700K obsidian/bronze lighting):
   - build-era-compact.jpg      (10.4L Aluminum & Walnut ITX)
   - setup-atelier-dual.jpg     (Dual 27-Inch Monitors + Branded Felt Mat)
   - setup-tactile-kit.jpg      (75% Keyboard + Branded Mouse/Headset/Mat)
+
+8. MEMBER 2 SHARED COMPONENTS & CATALOG ASSETS (Meshal — Member 2)
+------------------------------------------------------------------
+  - css/components.css : Reusable product cards (.product-card), build tier
+                         cards (.tier-card), semantic data/pricing tables
+                         (.data-table), sortable column headers, badges,
+                         button variants (.btn-sm, .btn-ghost, .btn-group),
+                         and in-place shortlist/quote trays.
+  - js/filter.js       : Live instant search, multi-criteria filtering, column
+                         sorting, 15% KSA VAT toggle, and in-place DOM quote
+                         updates for catalog.html and pricing.html (safely
+                         exits with 0 errors on other pages).
+  - images/catalog/    : 3:2 (1200 x 800 px) studio component photos for
+                         standalone GPUs, CPU/motherboard bundles, DDR5/NVMe,
+                         cooling/PSU kits, chassis, and OLED displays.

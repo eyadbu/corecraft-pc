@@ -1,0 +1,948 @@
+/*
+ * File: css/components.css
+ * Team Member: Meshal (Member 2)
+ * Course: CS3810: Web Development - Lab 8 (Course Project: CoreCraft PC)
+ * Purpose:
+ *   Shared component stylesheet for button variants & segmented controls,
+ *   hardware catalog product cards (grid & list layouts), build-tier comparison
+ *   cards, semantic sortable pricing/data tables, status badges, and live
+ *   in-place build estimate trays.
+ * Integration Note:
+ *   Built exclusively on css/base.css custom properties with safe warm-graphite
+ *   fallbacks so both the default Warm Obsidian palette and Member 5's
+ *   html[data-theme="light"] Warm Linen palette render with WCAG AA/AAA contrast.
+ */
+
+/* ==========================================================================
+   1. Button Variants & Segmented Controls (الأزرار)
+   ========================================================================== */
+.btn-sm {
+  min-height: 40px;
+  padding: 0.42rem 0.9rem;
+  font-size: 0.86rem;
+}
+
+.btn-lg {
+  min-height: 48px;
+  padding: 0.75rem 1.55rem;
+  font-size: 1rem;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0.42rem 0.9rem;
+  border-radius: var(--radius-xs, 4px);
+  border: 1px solid var(--border-subtle, #342F29);
+  background-color: var(--bg-inset, #181614);
+  color: var(--text-secondary, #C9C0B3);
+  font-family: var(--font-sans, "Segoe UI"), sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.btn-ghost:hover {
+  background-color: var(--bg-surface-hover, #2C2823);
+  border-color: var(--accent, #D4A373);
+  color: var(--text-primary, #F2EDE4);
+}
+
+.btn-outline-accent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0.42rem 0.92rem;
+  border-radius: var(--radius-xs, 4px);
+  border: 1px solid var(--accent, #D4A373);
+  background-color: transparent;
+  color: var(--accent, #D4A373);
+  font-family: var(--font-sans, "Segoe UI"), sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.btn-outline-accent:hover {
+  background-color: var(--accent-tint, #30251B);
+  color: var(--accent-tint-text, #EBD0B3);
+}
+
+.btn-outline-accent.is-selected,
+.btn-outline-accent[aria-pressed="true"] {
+  background-color: var(--accent, #D4A373);
+  border-color: var(--accent, #D4A373);
+  color: var(--accent-ink, #141311);
+}
+
+.btn-group {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--bg-inset, #181614);
+  border: 1px solid var(--border-strong, #5C5349);
+  border-radius: var(--radius-xs, 4px);
+  padding: 3px;
+  gap: 3px;
+}
+
+.btn-segment {
+  min-height: 38px;
+  padding: 0.32rem 0.85rem;
+  border: 0;
+  border-radius: 3px;
+  background-color: transparent;
+  color: var(--text-secondary, #C9C0B3);
+  font-family: var(--font-sans, "Segoe UI"), sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.btn-segment:hover {
+  color: var(--text-primary, #F2EDE4);
+  background-color: var(--bg-surface-hover, #2C2823);
+}
+
+.btn-segment.is-active,
+.btn-segment[aria-pressed="true"] {
+  background-color: var(--accent, #D4A373);
+  color: var(--accent-ink, #141311);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   2. Extended Filter Bar Controls & Live In-Place Estimate Tray
+   ========================================================================== */
+.catalog-search-form {
+  margin-bottom: 1.25rem;
+}
+
+.filter-selects-row {
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle, #342F29);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.9rem 1.25rem;
+}
+
+.filter-selects-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.85rem 1rem;
+  flex: 1 1 auto;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  min-width: 185px;
+}
+
+.view-mode-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+/* Live Build Shortlist / Quote Estimate Tray */
+.estimate-tray {
+  margin-bottom: 1.85rem;
+  padding: 1.15rem 1.4rem;
+  border-radius: var(--radius-md, 10px);
+  background-color: var(--bg-surface, #23201C);
+  border: 1px solid var(--accent, #D4A373);
+  border-left: 4px solid var(--accent, #D4A373);
+  box-shadow: var(--shadow-card, 0 14px 32px rgba(0, 0, 0, 0.36));
+}
+
+.estimate-tray[hidden] {
+  display: none;
+}
+
+.estimate-tray-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+
+.estimate-heading-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.estimate-eyebrow {
+  margin: 0;
+  font-family: var(--font-mono, "Consolas"), monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent, #D4A373);
+}
+
+.estimate-summary-text {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary, #C9C0B3);
+}
+
+.estimate-total-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.25rem;
+}
+
+.estimate-price-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.estimate-total-value {
+  font-family: var(--font-mono, "Consolas"), monospace;
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: var(--accent, #D4A373);
+  font-variant-numeric: tabular-nums;
+}
+
+.estimate-vat-caption {
+  font-family: var(--font-mono, "Consolas"), monospace;
+  font-size: 0.74rem;
+  color: var(--text-muted, #A69C8E);
+  font-variant-numeric: tabular-nums;
+}
+
+.estimate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.estimate-pills {
+  list-style: none;
+  margin: 0.85rem 0 0;
+  padding: 0.75rem 0 0;
+  border-top: 1px solid var(--border-subtle, #342F29);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.estimate-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.4rem 0.25rem 0.7rem;
+  border-radius: var(--radius-xs, 4px);
+  background-color: var(--bg-inset, #181614);
+  border: 1px solid var(--border-strong, #5C5349);
+  color: var(--text-primary, #F2EDE4);
+  font-family: var(--font-mono, "Consolas"), monospace;
+  font-size: 0.78rem;
+}
+
+.estimate-pill-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  min-height: 26px;
+  padding: 0 0.35rem;
+  border: 0;
+  border-radius: 3px;
+  background-color: var(--bg-surface, #23201C);
+  color: var(--text-secondary, #C9C0B3);
+  font-family: var(--font-mono, "Consolas"), monospace;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.estimate-pill-remove:hover {
+  background-color: var(--error-bg, #301917);
+  color: var(--error-text, #F7C2BC);
+}
+
+/* ==========================================================================
+   3. Catalog Product Cards — Grid & Technical List Views (تنسيق البطاقات)
+   ========================================================================== */
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 1.75rem;
+}
+
+.product-card {
+  min-width: 0;
+  background-color: var(--bg-surface, #23201C);
+  border: 1px solid var(--border-subtle, #342F29);
+  border-radius: var(--radius-md, 10px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent, #D4A373);
+  box-shadow: var(--shadow-card, 0 14px 32px rgba(0, 0, 0, 0.36));
+}
+
+.product-card.is-shortlisted {
+  border-color: var(--accent, #D4A373);
+  box-shadow: inset 0 2px 0 var(--accent, #D4A373);
+}
+
+.product-card[hidden] {
+  display: none;
+}
+
+.product-media {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  background-color: var(--bg-inset, #181614);
+  border-bottom: 1px solid var(--border-subtle, #342F29);
+  overflow: hidden;
+}
+
+.product-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.product-card:hover .product-media img {
+  transform: scale(1.03);
+}
+
+/* Availability & Stock Status Badges */
+.stock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.62rem;
+  border-radius: var(--radius-xs, 4px);
+  font-family: var(--font-mono, "Consolas"), monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.product-media .stock-badge {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.8rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.38);
+}
+
+.stock-in {
+  background-color: var(--ok-bg, #1A2820);
+  border: 1px solid var(--ok-border, #3E6B52);
+  color: var(--ok-text, #B5DEC5);
+}
+
+.stock-limited {
+  background-color: var(--accent-tint, #30251B);
+  border: 1px solid var(--accent, #D4A373);
+  color: var(--accent-tint-text, #EBD0B3);
+}
+
+.stock-order {
+  background-color: var(--bg-elevated, #1C1A17);
+  border: 1px solid var(--border-strong, #5C5349);
+  color: var(--text-secondary, #C9C0B3);
+}
+
+.product-body {
+  padding: 1.3rem 1.4rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  flex-grow: 1;
+}
+
+.product-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.product-sku {
+  font-family: var(--font-mono, "Consolas"), monospace;
+  font-size: 0.75rem;
+  color: var(--text-muted, #A69C8E);
+  font-variant-numeric: tabular-nums;
+}
+
+.product-title {
+  margin: 0.15rem 0 0;
+  font-size: 1.25rem;
+  line-height: 1.26;
+  color: var(--text-primary, #F2EDE4);
+}
+
+.product-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-secondary, #C9C0B3);
+}
+
+.product-spec-list {
+  margin: 0.35rem 0 0;
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--radius-xs, 4px);
+  background-color: var(--bg-inset, #181614);
+  border: 1px solid var(--border-subtle, #342F29);
+  display: grid;
+  gap: 0.32rem;
+}
+
+.product-spec-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.65rem;
+  font-size: 0.8rem;
+}
+
+.product-spec-item dt {
+  color: var(--text-muted, #A69C8E);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.product-spec-item dd {
+  margin: 0;
+  font-family: var(--font-mono, "Consolas"), monospace;
+  font-size: 0.77rem;
+  color: var(--text-primary, #F2EDE4);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.product-footer {
+  margin-top: auto;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--border-subtle, #342F29);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.product-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* Compact Horizontal List Mode (.catalog-grid.is-list-view) */
+.catalog-grid.is-list-view {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.15rem;
+}
+
+.catalog-grid.is-list-view .product-card {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+}
+
+.catalog-grid.is-list-view .product-media {
+  aspect-ratio: auto;
+  min-height: 210px;
+  border-bottom: 0;
+  border-right: 1px solid var(--border-subtle, #342F29);
+}
+
+.catalog-grid.is-list-view .product-spec-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem 1rem;
+}
+
+.catalog-grid.is-list-view .product-spec-item {
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.catalog-grid.is-list-view .product-spec-item dd {
+  text-align: left;
+}
+
+/* ==========================================================================
+   4. Build Tier Comparison Cards (pricing.html)
+   ========================================================================== */
+.tier-section {
+  margin-bottom: 2.6rem;
+}
+
+.tier-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.tier-card {
+  position: relative;
+  background-color: var(--bg-surface, #23201C);
+  border: 1px solid var(--border-subtle, #342F29);
+  border-radius: var(--radius-md, 10px);
+  padding: 1.55rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tier-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong, #5C5349);
+}
+
+.tier-card.is-featured {
+  border-color: var(--accent, #D4A373);
+  border-top: 3px solid var(--accent, #D4A373);
+  box-shadow: var(--shadow-card, 0 14px 32px rgba(0, 0, 0, 0.36));
+}
+
+.tier-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.tier-code {
+  font-family: var(--font-mono, "Consolas"), monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted, #A69C8E);
+}
+
+.tier-ribbon {
+  display: inline-block;
+  padding: 0.18rem 0.58rem;
+  border-radius: var(--radius-xs, 4px);
+  background-color: var(--accent, #D4A373);
+  color: var(--accent-ink, #141311);
+  font-family: var(--font-mono, "Consolas"), monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.tier-title {
+  margin: 0;
+  font-size: 1.38rem;
+  line-height: 1.22;
+  color: var(--text-primary, #F2EDE4);
+}
+
+.tier-subtitle {
+  margin: 0;
+  font-size: 0.91rem;
+  line-height: 1.58;
+  color: var(--text-secondary, #C9C0B3);
+}
+
+.tier-price-box {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-xs, 4px);
+  background-color: var(--bg-inset, #181614);
+  border: 1px solid var(--border-subtle, #342F29);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+}
+
+.tier-price-amount {
+  font-family: var(--font-mono, "Consolas"), monospace;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--accent, #D4A373);
+  font-variant-numeric: tabular-nums;
+}
+
+.tier-price-note {
+  font-family: var(--font-mono, "Consolas"), monospace;
+  font-size: 0.75rem;
+  color: var(--text-muted, #A69C8E);
+}
+
+.tier-features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.48rem;
+  font-size: 0.89rem;
+  color: var(--text-secondary, #C9C0B3);
+}
+
+.tier-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  line-height: 1.48;
+}
+
+.tier-check {
+  color: var(--accent, #D4A373);
+  font-family: var(--font-mono, "Consolas"), monospace;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.tier-actions {
+  margin-top: auto;
+  padding-top: 0.6rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+/* ==========================================================================
+   5. Semantic Data & Pricing Tables (تنسيق الجداول — pricing.html)
+   ========================================================================== */
+.table-card {
+  background-color: var(--bg-surface, #23201C);
+  border: 1px solid var(--border-subtle, #342F29);
+  border-radius: var(--radius-md, 10px);
+  overflow: hidden;
+  box-shadow: var(--shadow-card, 0 14px 32px rgba(0, 0, 0, 0.36));
+}
+
+.table-scroll-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.data-table {
+  width: 100%;
+  min-width: 820px;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-size: 0.9rem;
+}
+
+.table-caption {
+  caption-side: top;
+  text-align: left;
+  padding: 0.95rem 1.35rem;
+  background-color: var(--bg-elevated, #1C1A17);
+  border-bottom: 1px solid var(--border-subtle, #342F29);
+  color: var(--text-secondary, #C9C0B3);
+  font-size: 0.87rem;
+}
+
+.table-caption strong {
+  color: var(--text-primary, #F2EDE4);
+  font-family: var(--font-display, "Bahnschrift"), sans-serif;
+  font-size: 0.98rem;
+  margin-right: 0.45rem;
+}
+
+.data-table thead th {
+  background-color: var(--bg-inset, #181614);
+  color: var(--text-muted, #A69C8E);
+  font-family: var(--font-mono, "Consolas"), monospace;
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 0.82rem 0.78rem;
+  border-bottom: 2px solid var(--border-subtle, #342F29);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.data-table thead th.col-num,
+.data-table tbody td.col-num,
+.data-table tfoot td.col-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table thead th.col-action,
+.data-table tbody td.col-action,
+.data-table tfoot td.col-action {
+  text-align: center;
+  width: 108px;
+  white-space: nowrap;
+}
+
+.table-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  min-height: 34px;
+  padding: 0.2rem 0.35rem;
+  margin: -0.2rem -0.35rem;
+  border: 0;
+  border-radius: var(--radius-xs, 4px);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+  transition: color 0.16s ease, background-color 0.16s ease;
+}
+
+.table-sort-btn:hover {
+  color: var(--text-primary, #F2EDE4);
+  background-color: var(--bg-surface-hover, #2C2823);
+}
+
+.data-table thead th[aria-sort="ascending"] .table-sort-btn,
+.data-table thead th[aria-sort="descending"] .table-sort-btn {
+  color: var(--accent, #D4A373);
+}
+
+.sort-indicator {
+  font-size: 0.82rem;
+  line-height: 1;
+  opacity: 0.85;
+}
+
+.data-table tbody tr {
+  border-bottom: 1px solid var(--border-subtle, #342F29);
+  transition: background-color 0.15s ease;
+}
+
+.data-table tbody tr.is-alt-row {
+  background-color: var(--bg-elevated, #1C1A17);
+}
+
+.data-table tbody tr:hover {
+  background-color: var(--bg-surface-hover, #2C2823);
+}
+
+.data-table tbody tr.is-selected {
+  background-color: var(--accent-tint, #30251B);
+  box-shadow: inset 3px 0 0 var(--accent, #D4A373);
+}
+
+.data-table .category-badge {
+  white-space: nowrap;
+}
+
+.data-table tbody tr.is-selected .category-badge {
+  background-color: var(--bg-inset, #181614);
+  border: 1px solid var(--accent, #D4A373);
+}
+
+.data-table tbody tr[hidden] {
+  display: none;
+}
+
+.data-table tbody th[scope="row"] {
+  text-align: left;
+  padding: 0.9rem 0.78rem;
+  vertical-align: middle;
+  font-weight: 700;
+  color: var(--text-primary, #F2EDE4);
+}
+
+.row-item-title {
+  display: block;
+  font-family: var(--font-display, "Bahnschrift"), sans-serif;
+  font-size: 1.01rem;
+  line-height: 1.3;
+  color: var(--text-primary, #F2EDE4);
+}
+
+.row-item-sku {
+  display: block;
+  margin-top: 0.18rem;
+  font-family: var(--font-mono, "Consolas"), monospace;
+  font-size: 0.73rem;
+  font-weight: 400;
+  color: var(--text-muted, #A69C8E);
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table tbody td {
+  padding: 0.9rem 0.78rem;
+  vertical-align: middle;
+  color: var(--text-secondary, #C9C0B3);
+}
+
+.cell-specs {
+  min-width: 210px;
+  max-width: 32ch;
+  font-size: 0.85rem;
+  line-height: 1.48;
+}
+
+.cell-mono {
+  font-family: var(--font-mono, "Consolas"), monospace;
+  font-size: 0.8rem;
+  color: var(--text-secondary, #C9C0B3);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.cell-price-main {
+  display: block;
+  font-family: var(--font-mono, "Consolas"), monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent, #D4A373);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cell-price-sub {
+  display: block;
+  margin-top: 0.12rem;
+  font-family: var(--font-mono, "Consolas"), monospace;
+  font-size: 0.71rem;
+  color: var(--text-muted, #A69C8E);
+  white-space: nowrap;
+}
+
+/* Table Footer Live Summary Row */
+.data-table tfoot th,
+.data-table tfoot td {
+  background-color: var(--bg-elevated, #1C1A17);
+  border-top: 2px solid var(--accent, #D4A373);
+  padding: 0.95rem 0.78rem;
+  vertical-align: middle;
+  color: var(--text-primary, #F2EDE4);
+}
+
+.data-table tfoot th {
+  text-align: left;
+  font-family: var(--font-mono, "Consolas"), monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent, #D4A373);
+}
+
+.tfoot-summary-detail {
+  font-size: 0.88rem;
+  color: var(--text-secondary, #C9C0B3);
+}
+
+.tfoot-total-price {
+  font-family: var(--font-mono, "Consolas"), monospace;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--accent, #D4A373);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.table-scroll-hint {
+  display: none;
+  margin: 0 0 0.6rem;
+  font-family: var(--font-mono, "Consolas"), monospace;
+  font-size: 0.76rem;
+  color: var(--text-muted, #A69C8E);
+}
+
+/* ==========================================================================
+   6. Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1020px) {
+  .tier-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .catalog-grid.is-list-view .product-card {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+
+  .catalog-grid.is-list-view .product-spec-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .catalog-grid.is-list-view .product-spec-item {
+    flex-direction: row;
+  }
+
+  .catalog-grid.is-list-view .product-spec-item dd {
+    text-align: right;
+  }
+}
+
+@media (max-width: 900px) {
+  .table-scroll-hint {
+    display: block;
+  }
+}
+
+@media (max-width: 740px) {
+  .catalog-grid,
+  .catalog-grid.is-list-view {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .catalog-grid.is-list-view .product-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .catalog-grid.is-list-view .product-media {
+    aspect-ratio: 3 / 2;
+    border-right: 0;
+    border-bottom: 1px solid var(--border-subtle, #342F29);
+  }
+
+  .filter-field {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .estimate-tray-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .estimate-price-stack {
+    align-items: flex-start;
+  }
+}
