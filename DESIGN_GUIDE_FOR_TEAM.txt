@@ -1,0 +1,90 @@
+CORECRAFT PC — SHARED DESIGN SYSTEM GUIDE (CS3810 LAB 8)
+========================================================
+Prepared by: Eyad Bushnaq (446001832) — Member 4
+
+Palette Identity: "Warm Obsidian, Alabaster & Brushed Bronze"
+(Inspired by boutique hardware storefronts — avoids harsh #000000/#FFFFFF
+halation and cold neon blue-cyan templates.)
+
+1. CORE COLOR TOKENS (defined in css/base.css — 60 / 30 / 10 rule)
+------------------------------------------------------------------
+[60% Dominant Warm Graphite Surfaces]
+  --bg-page          : #141311   (Main body background)
+  --bg-inset         : #181614   (Inputs, code/spec chips, media frames)
+  --bg-elevated      : #1C1A17   (Header, footer, filter bars, panels)
+  --bg-surface       : #23201C   (Cards, accordion items, modals)
+  --bg-surface-hover : #2C2823   (Hover elevation step)
+
+[30% Warm Alabaster Text & Hairline Borders]
+  --text-primary     : #F2EDE4   (Headings & body — 15.92:1 AAA on page)
+  --text-secondary   : #C9C0B3   (Paragraphs & nav — 10.32:1 AAA on page)
+  --text-muted       : #A69C8E   (Metadata & labels — 6.87:1 AA on page)
+  --border-subtle    : #342F29   (Card & section dividers)
+  --border-strong    : #5C5349   (Buttons, inputs, modal frame)
+
+[10% Brushed Bronze Accent & Semantic Status]
+  --accent           : #D4A373   (Primary CTA fill, active nav, links — 8.21:1 AAA)
+  --accent-hover     : #E3BC94   (Hover brass)
+  --accent-ink       : #141311   (Text INSIDE bronze primary buttons)
+  --accent-tint      : #30251B   (Category badge background)
+  --accent-tint-text : #EBD0B3   (Category badge text — 10.10:1 AAA)
+  --focus-ring       : #F4D06F   (3px keyboard focus ring — 12.47:1 AAA)
+  --ok-bg / --ok-text: #1A2820 / #B5DEC5   (Success / In Stock badge)
+  --error-bg / text  : #301917 / #F7C2BC   (Validation errors)
+
+2. LINKING IN EVERY HTML <head>
+-------------------------------
+  <link rel="icon" type="image/svg+xml" href="images/corecraft-logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/media.css">
+  <!-- Add your own stylesheet here (components.css / forms.css / a11y.css) -->
+  <script src="js/interactive.js" defer></script>
+
+Note: js/interactive.js safely exits if neither #gallery-grid nor #faq-list
+exists on the page (0 console errors).
+
+3. OPTIONAL LIGHT THEME HOOK FOR MEMBER 5 (a11y.js)
+---------------------------------------------------
+A complete WCAG-verified Warm Linen light palette (#F5F1EA page, #1C1915 ink,
+#7D4E22 deep walnut bronze) is already defined inside css/base.css under:
+  html[data-theme="light"] { ... }
+
+Member 5 can toggle Dark / Light mode across all 10 pages with:
+  var root = document.documentElement;
+  var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+  root.setAttribute("data-theme", next);
+
+4. AGREED 10 PAGE FILENAMES (match header & footer links)
+---------------------------------------------------------
+  index.html    about.html    catalog.html   pricing.html   gallery.html
+  faq.html      news.html     booking.html   contact.html   support.html
+
+5. BONUS INTEGRATION HOOK FOR MEMBER 3 (booking.html)
+-----------------------------------------------------
+The "Request Similar Build" button inside the gallery lightbox links to:
+  booking.html?build=Northline%20Obsidian
+Member 3 can optionally pre-fill a "Selected Build" field using URLSearchParams
+(or ignore it — the link still opens booking.html cleanly).
+
+6. BRAND EMBLEM LOGO (images/corecraft-logo.svg)
+------------------------------------------------
+The hexagonal interlocking double-C bronze monogram is saved at:
+  images/corecraft-logo.svg (matches the brass emblem on all gallery builds)
+
+Use this exact markup inside <header> for accessibility (empty alt because
+the brand name text sits immediately beside it inside the link):
+  <a href="index.html" class="brand-logo">
+    <img src="images/corecraft-logo.svg" alt="" width="30" height="30" class="brand-mark" aria-hidden="true">
+    <span>Core<span class="brand-accent">Craft</span> PC</span>
+  </a>
+
+7. GALLERY PHOTOGRAPHY SPECS (images/*.jpg)
+-------------------------------------------
+All 6 product photos use a unified 3:2 aspect ratio (1200 x 800 px JPEG,
+no embedded text overlays or watermarks, warm 2700K obsidian/bronze lighting):
+  - build-north-obsidian.jpg   (ASUS ProArt GeForce RTX 5070 Ti + Dominator)
+  - build-alabaster-studio.jpg (GIGABYTE AERO GeForce RTX 5070 + Trident Z5)
+  - build-monolith-pro.jpg     (Dual GeForce RTX 5090 + Corsair DDR5)
+  - build-era-compact.jpg      (10.4L Aluminum & Walnut ITX)
+  - setup-atelier-dual.jpg     (Dual 27-Inch Monitors + Branded Felt Mat)
+  - setup-tactile-kit.jpg      (75% Keyboard + Branded Mouse/Headset/Mat)

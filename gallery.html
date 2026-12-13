@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<!--
+  File: gallery.html
+  Team Member: Eyad Bushnaq - 446001832 (Member 4)
+  Course: CS3810: Web Development - Lab 8 (Course Project: CoreCraft PC)
+  Description:
+    Editorial showcase gallery displaying six branded custom PC builds,
+    workstations, and desk setups in clean 3:2 commercial studio renders.
+    Features exposed category filters with counts, price/featured sorting,
+    in-scale chassis dimensions, and a split keyboard- and swipe-accessible
+    lightbox modal with clickable thumbnails.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore CoreCraft PC custom gaming towers, dual RTX 5090 workstations, compact 10L ITX desktops, and walnut dual-monitor desk setups.">
+  <title>Build Gallery | CoreCraft PC</title>
+  <link rel="icon" type="image/svg+xml" href="images/corecraft-logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/media.css">
+  <script src="js/interactive.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-bar">
+        <a href="index.html" class="brand-logo">
+          <img src="images/corecraft-logo.svg" alt="" width="30" height="30" class="brand-mark" aria-hidden="true">
+          <span>Core<span class="brand-accent">Craft</span> PC</span>
+        </a>
+        <p class="brand-tagline">Bespoke Rigs &bull; Workstations &bull; Desk Hardware</p>
+      </div>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="catalog.html">Catalog</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="gallery.html" aria-current="page">Gallery</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="booking.html">Custom Build</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <div class="container">
+      <section class="page-hero" aria-labelledby="gallery-page-title">
+        <p class="eyebrow">Showcase Archive &bull; 2026 Lineup</p>
+        <h1 id="gallery-page-title">Custom PC &amp; Atelier Gallery</h1>
+        <p class="lead">
+          Six signature CoreCraft PC builds and desk setups finished in matte obsidian, American walnut, and brushed bronze. Every unit is hand-routed, acoustically tuned, and individually stress-tested before leaving our bench.
+        </p>
+      </section>
+
+      <ul class="assurance-strip" aria-label="CoreCraft build assurances">
+        <li>
+          <span class="assurance-value">60-Min Burn-In</span>
+          <span class="assurance-label">Thermal &amp; stability verified</span>
+        </li>
+        <li>
+          <span class="assurance-value">2-Year Local</span>
+          <span class="assurance-label">Parts &amp; workshop labor warranty</span>
+        </li>
+        <li>
+          <span class="assurance-value">Foam-Locked</span>
+          <span class="assurance-label">Insured GPU-safe KSA shipping</span>
+        </li>
+        <li>
+          <span class="assurance-value">2&ndash;3 Business Days</span>
+          <span class="assurance-label">Standard assembly turnaround</span>
+        </li>
+      </ul>
+
+      <section class="controls-panel" aria-labelledby="gallery-controls-heading">
+        <h2 id="gallery-controls-heading" class="sr-only">Filter and sort gallery builds</h2>
+        <div class="controls-top-row">
+          <div>
+            <p class="controls-label" id="gallery-filter-label">Category</p>
+            <div class="filter-toolbar" data-filter-group="gallery" role="group" aria-labelledby="gallery-filter-label">
+              <button type="button" class="filter-btn is-active" data-filter="all" data-label="All Builds" aria-pressed="true">
+                All Builds <span class="filter-count">(6)</span>
+              </button>
+              <button type="button" class="filter-btn" data-filter="gaming" data-label="Gaming Rigs" aria-pressed="false">
+                Gaming Rigs <span class="filter-count">(2)</span>
+              </button>
+              <button type="button" class="filter-btn" data-filter="workstation" data-label="Workstations" aria-pressed="false">
+                Workstations <span class="filter-count">(2)</span>
+              </button>
+              <button type="button" class="filter-btn" data-filter="setup" data-label="Setups &amp; Gear" aria-pressed="false">
+                Setups &amp; Gear <span class="filter-count">(2)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="sort-group">
+            <label for="gallery-sort" class="sort-label">Sort order</label>
+            <select id="gallery-sort" class="sort-select" name="sort">
+              <option value="featured">Featured Order</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="controls-footer-row">
+          <p id="gallery-status" class="status-message" aria-live="polite">
+            Showing 6 of 6 builds &mdash; All Builds (Featured Order)
+          </p>
+          <p class="status-hint">Select any photo or press View Specs for full parts &amp; details.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="gallery-grid-heading">
+        <div class="section-header-row">
+          <h2 id="gallery-grid-heading" class="section-heading">Completed Systems &amp; Setups</h2>
+        </div>
+
+        <div id="gallery-grid" class="gallery-grid">
+          <article
+            class="gallery-card"
+            data-order="1"
+            data-category="gaming"
+            data-category-label="Gaming Rig"
+            data-title="Northline Obsidian"
+            data-price="7,499 SAR"
+            data-price-num="7499"
+            data-acoustics="28 dBA Quiet • In Stock"
+            data-description="Engineered to blend seamlessly into refined gaming rooms and studios without harsh rainbow RGB. Vertical oiled American walnut intake slats pair with a brushed dark graphite chassis bearing our etched hexagonal double-C brass badge, smoked tempered glass, and whisper-quiet acoustic fan curves."
+            data-specs="CPU:Intel Core Ultra 7|GPU:ASUS ProArt GeForce RTX 5070 Ti 16GB|Memory:32GB Corsair Dominator DDR5-6000|Storage:2TB PCIe 4.0 NVMe SSD|Cooling:CoreCraft Liquid AIO (36C idle)|Power:850W 80+ Gold ATX 3.1|Chassis:CoreCraft Northline Mid-Tower (45L)">
+            <figure class="gallery-figure">
+              <button type="button" class="gallery-trigger" aria-label="Open full preview and specifications for Northline Obsidian">
+                <img
+                  src="images/build-north-obsidian.jpg"
+                  alt="Northline Obsidian mid-tower gaming PC on a dark oiled American walnut desk against a matte charcoal wall. Brushed dark graphite steel chassis with vertical walnut front airflow slats, brass-accented feet, laser-etched hexagonal double-C CoreCraft PC bronze logo on the front-left corner panel and PSU shroud nameplate, and a tinted glass side panel revealing an ASUS ProArt GeForce RTX 5070 Ti graphics card, Corsair Dominator DDR5 RAM, and a circular CPU liquid cooler screen displaying 36 degrees Celsius."
+                  width="1200"
+                  height="800">
+                <span class="gallery-zoom-hint" aria-hidden="true">Expand +</span>
+              </button>
+              <figcaption class="gallery-caption">
+                <div class="card-meta-row">
+                  <span class="category-badge">Gaming Rig</span>
+                  <span class="scale-meta">45L Mid-Tower</span>
+                </div>
+                <h3>Northline Obsidian</h3>
+                <p>Walnut-slatted charcoal mid-tower featuring an ASUS ProArt GeForce RTX 5070 Ti, Corsair Dominator DDR5, and etched CoreCraft PC brass branding.</p>
+                <ul class="spec-summary" aria-label="Key components">
+                  <li>Core Ultra 7</li>
+                  <li>ProArt RTX 5070 Ti</li>
+                  <li>Dominator 32GB</li>
+                </ul>
+                <div class="card-footer-row">
+                  <div class="price-block">
+                    <span class="price-caption">Starting from</span>
+                    <span class="price-tag">7,499 SAR</span>
+                  </div>
+                  <button type="button" class="card-inspect-btn" aria-label="Inspect specifications for Northline Obsidian">
+                    View Specs
+                  </button>
+                </div>
+              </figcaption>
+            </figure>
+          </article>
+          <article
+            class="gallery-card"
+            data-order="2"
+            data-category="gaming"
+            data-category-label="Gaming Rig"
+            data-title="Chalk Studio Panoramic"
+            data-price="6,899 SAR"
+            data-price-num="6899"
+            data-acoustics="27 dBA Silent • In Stock"
+            data-description="Hides the power supply and braided cable harness behind the motherboard tray for uninterrupted bottom-to-side airflow. Anchored by AMD Ryzen X3D cache and a vertically mounted GIGABYTE AERO GeForce RTX 5070 framed in soft warm-white halo fans and satin champagne brass."
+            data-specs="CPU:AMD Ryzen 7 9800X3D|GPU:GIGABYTE AERO GeForce RTX 5070 12GB|Motherboard:GIGABYTE AERO White Series|Memory:32GB G.SKILL Trident Z5 DDR5-6000|Storage:2TB PCIe 4.0 NVMe SSD|Cooling:360mm White Liquid AIO (33C idle)|Chassis:CoreCraft Chalk Panoramic (52L)">
+            <figure class="gallery-figure">
+              <button type="button" class="gallery-trigger" aria-label="Open full preview and specifications for Chalk Studio Panoramic">
+                <img
+                  src="images/build-alabaster-studio.jpg"
+                  alt="Chalk Studio Panoramic dual-chamber gaming PC resting on a honed warm stone desk in front of a dark charcoal wall. Matte chalk off-white aluminum enclosure with light oak wood top trim and inlaid champagne-brass CoreCraft PC hexagonal logo on the front-right pillar. Seamless cornerless glass panels reveal a vertically mounted white triple-fan GIGABYTE AERO GeForce RTX 5070 graphics card, AERO white motherboard armor, four G.SKILL Trident Z5 DDR5 memory sticks, warm white halo cooling fans, and a circular brass-ringed cooler display reading 33 degrees Celsius."
+                  width="1200"
+                  height="800">
+                <span class="gallery-zoom-hint" aria-hidden="true">Expand +</span>
+              </button>
+              <figcaption class="gallery-caption">
+                <div class="card-meta-row">
+                  <span class="category-badge">Gaming Rig</span>
+                  <span class="scale-meta">52L Dual-Chamber</span>
+                </div>
+                <h3>Chalk Studio Panoramic</h3>
+                <p>Seamless dual-chamber matte off-white showcase with light oak trim, vertical GIGABYTE AERO GeForce RTX 5070, and G.SKILL Trident Z5 DDR5.</p>
+                <ul class="spec-summary" aria-label="Key components">
+                  <li>Ryzen 7 9800X3D</li>
+                  <li>AERO RTX 5070</li>
+                  <li>Trident Z5 32GB</li>
+                </ul>
+                <div class="card-footer-row">
+                  <div class="price-block">
+                    <span class="price-caption">Starting from</span>
+                    <span class="price-tag">6,899 SAR</span>
+                  </div>
+                  <button type="button" class="card-inspect-btn" aria-label="Inspect specifications for Chalk Studio Panoramic">
+                    View Specs
+                  </button>
+                </div>
+              </figcaption>
+            </figure>
+          </article>
+          <article
+            class="gallery-card"
+            data-order="3"
+            data-category="workstation"
+            data-category-label="Workstation"
+            data-title="Monolith Dual-GPU Pro"
+            data-price="21,900 SAR"
+            data-price-num="21900"
+            data-acoustics="32 dBA Load • Built to Order"
+            data-description="Built for relentless multi-hour Blender rendering, 8K video grading, and local AI training. Pairs a maintenance-free dual-tower brushed aluminum air cooler with two stacked 32GB GeForce RTX 5090 graphics cards, combed matte-black cabling, and a 1600W Titanium-rated ATX 3.1 supply."
+            data-specs="CPU:AMD Ryzen 9 9950X (16-Core)|GPU:Dual GeForce RTX 5090 32GB (64GB VRAM)|Memory:128GB Corsair DDR5 (4x32GB)|Storage:4TB PCIe 5.0 NVMe SSD|Cooling:Dual-Tower Brushed Aluminum Air|Power:1600W 80+ Titanium ATX 3.1|Chassis:CoreCraft Monolith Full-Tower (64L)">
+            <figure class="gallery-figure">
+              <button type="button" class="gallery-trigger" aria-label="Open full preview and specifications for Monolith Dual-GPU Pro">
+                <img
+                  src="images/build-monolith-pro.jpg"
+                  alt="Monolith Dual-GPU Pro full-tower workstation desktop sitting on a dark basalt slate workbench beside a portable black metal SSD and brass vernier caliper for scale. Bead-blasted gunmetal aluminum chassis with horizontal CNC-milled satin bronze front intake louvers, brushed-brass CoreCraft PC emblem badges on the upper front rim and interior PSU shroud, and a tinted glass side panel revealing a dual-tower brushed dark aluminum air cooler, four black Corsair DDR5 RAM sticks, and two stacked GeForce RTX 5090 graphics cards with zero RGB lighting."
+                  width="1200"
+                  height="800">
+                <span class="gallery-zoom-hint" aria-hidden="true">Expand +</span>
+              </button>
+              <figcaption class="gallery-caption">
+                <div class="card-meta-row">
+                  <span class="category-badge">Workstation</span>
+                  <span class="scale-meta">64L Full-Tower</span>
+                </div>
+                <h3>Monolith Dual-GPU Pro</h3>
+                <p>Zero-RGB gunmetal full tower with CNC-milled bronze louvers, twin stacked GeForce RTX 5090 GPUs, and Corsair DDR5 workstation memory.</p>
+                <ul class="spec-summary" aria-label="Key components">
+                  <li>Ryzen 9 9950X</li>
+                  <li>Dual RTX 5090</li>
+                  <li>Corsair 128GB</li>
+                </ul>
+                <div class="card-footer-row">
+                  <div class="price-block">
+                    <span class="price-caption">Starting from</span>
+                    <span class="price-tag">21,900 SAR</span>
+                  </div>
+                  <button type="button" class="card-inspect-btn" aria-label="Inspect specifications for Monolith Dual-GPU Pro">
+                    View Specs
+                  </button>
+                </div>
+              </figcaption>
+            </figure>
+          </article>
+          <article
+            class="gallery-card"
+            data-order="4"
+            data-category="workstation"
+            data-category-label="Workstation"
+            data-title="Era 10L Compact ITX"
+            data-price="4,850 SAR"
+            data-price-num="4850"
+            data-acoustics="25 dBA Whisper • In Stock"
+            data-description="About the height of a hardcover book yet engineered to house a 16GB dual-fan graphics card and 32GB DDR5 memory. Whisper-quiet at 25 dBA with convenient front dual USB-C ports and a solid walnut magnetic top vent for streamlined study and engineering desks."
+            data-specs="CPU:Intel Core Ultra 5|GPU:GeForce RTX 5060 Ti 16GB Dual-Fan|Memory:32GB DDR5-5600 Low-Profile|Storage:1TB PCIe 4.0 NVMe SSD|Chassis:CoreCraft Era 10.4L Aluminum &amp; Walnut|Front I/O:Brass Power Button &amp; Dual USB-C|Power:750W 80+ Gold SFX Modular">
+            <figure class="gallery-figure">
+              <button type="button" class="gallery-trigger" aria-label="Open full preview and specifications for Era 10L Compact ITX">
+                <img
+                  src="images/build-era-compact.jpg"
+                  alt="Era 10L Compact Mini-ITX desktop PC sitting on a solid American walnut desk shelf next to a matte-black ceramic espresso cup and brushed brass desk lamp showing its compact size. Curved bead-blasted dark slate-charcoal aluminum unibody shell featuring a flush slatted walnut wood top lid, CNC pill-slot acoustic side vents with a soft warm tungsten glow inside, a small circular brass power button with dual USB-C ports, and an inlaid satin-brass CoreCraft PC hexagonal double-C logo and wordmark centered on the front face."
+                  width="1200"
+                  height="800">
+                <span class="gallery-zoom-hint" aria-hidden="true">Expand +</span>
+              </button>
+              <figcaption class="gallery-caption">
+                <div class="card-meta-row">
+                  <span class="category-badge">Workstation</span>
+                  <span class="scale-meta">10.4L Mini-ITX</span>
+                </div>
+                <h3>Era 10L Compact ITX</h3>
+                <p>Sculpted 10.4-liter curved anodized aluminum desktop topped with slatted American walnut and an inlaid satin-brass CoreCraft PC emblem.</p>
+                <ul class="spec-summary" aria-label="Key components">
+                  <li>Core Ultra 5</li>
+                  <li>RTX 5060 Ti 16GB</li>
+                  <li>10.4L Unibody</li>
+                </ul>
+                <div class="card-footer-row">
+                  <div class="price-block">
+                    <span class="price-caption">Starting from</span>
+                    <span class="price-tag">4,850 SAR</span>
+                  </div>
+                  <button type="button" class="card-inspect-btn" aria-label="Inspect specifications for Era 10L Compact ITX">
+                    View Specs
+                  </button>
+                </div>
+              </figcaption>
+            </figure>
+          </article>
+          <article
+            class="gallery-card"
+            data-order="5"
+            data-category="setup"
+            data-category-label="Full Setup"
+            data-title="Atelier Dual 27-Inch Desk"
+            data-price="3,699 SAR"
+            data-price-num="3699"
+            data-acoustics="Factory Calibrated • In Stock"
+            data-description="Built around eye-ergonomic 75 cm viewing depth and soft 2700K ambient bias light to reduce contrast fatigue during late-night coding or gaming. Comes cable-free with a dual matte-black desk-clamp arm, solid oiled walnut surface, marble pen tray, and CoreCraft PC felt deskmat. (PC tower priced separately.)"
+            data-specs="Primary Screen:27-inch 1440p 240Hz OLED|Secondary Screen:27-inch 1440p Calibrated IPS|Mount:Dual-Arm Matte-Black Desk Clamp|Desk Size:160 x 75 cm Oiled Walnut Top|Deskmat:CoreCraft PC Wool-Felt XL Mat|Lighting:2700K Warm Rear Bias Strip">
+            <figure class="gallery-figure">
+              <button type="button" class="gallery-trigger" aria-label="Open full preview and specifications for Atelier Dual 27-Inch Desk">
+                <img
+                  src="images/setup-atelier-dual.jpg"
+                  alt="Full minimalist desk setup featuring a thick oiled American walnut desktop against a vertical walnut acoustic slat wall. Two thin-bezel 27-inch monitors are mounted side-by-side on a single-clamp dual matte-black arm, showing golden desert sand dunes on the left and a dark code editor on the right with warm 2700K bias glow behind them. A walnut-slatted dark PC tower with a miniature brass CoreCraft PC nameplate stands on the right, beside a dark marble pen tray, 75-percent mechanical keyboard, wireless mouse, and dark charcoal wool-felt deskmat stamped with the bronze CoreCraft PC logo."
+                  width="1200"
+                  height="800">
+                <span class="gallery-zoom-hint" aria-hidden="true">Expand +</span>
+              </button>
+              <figcaption class="gallery-caption">
+                <div class="card-meta-row">
+                  <span class="category-badge">Full Setup</span>
+                  <span class="scale-meta">160 x 75 cm Desk</span>
+                </div>
+                <h3>Atelier Dual 27-Inch Desk</h3>
+                <p>Complete dual-display workspace with a single-clamp monitor arm, oiled walnut desk, acoustic bias lighting, and branded wool-felt mat.</p>
+                <ul class="spec-summary" aria-label="Key components">
+                  <li>Dual 27&quot; 1440p</li>
+                  <li>240Hz OLED</li>
+                  <li>160x75cm Walnut</li>
+                </ul>
+                <div class="card-footer-row">
+                  <div class="price-block">
+                    <span class="price-caption">Starting from</span>
+                    <span class="price-tag">3,699 SAR</span>
+                  </div>
+                  <button type="button" class="card-inspect-btn" aria-label="Inspect specifications for Atelier Dual 27-Inch Desk">
+                    View Specs
+                  </button>
+                </div>
+              </figcaption>
+            </figure>
+          </article>
+          <article
+            class="gallery-card"
+            data-order="6"
+            data-category="setup"
+            data-category-label="Peripherals"
+            data-title="Tactile Desk Gear Kit"
+            data-price="1,199 SAR"
+            data-price-num="1199"
+            data-acoustics="Dampened Tactile • In Stock"
+            data-description="Every touchpoint unified under our brushed-bronze hexagonal monogram. Features a gasket-mounted 75-percent aluminum board with double-shot PBT keycaps and knurled brass rotary knob, a sculpted walnut wrist rest, a 54g dual-mode wireless mouse with machined brass wheel, studio headphones, and an XL wool-felt mat."
+            data-specs="Keyboard:75% Hot-Swap Gasket Aluminum|Keycaps:Double-Shot Matte PBT (QWERTY)|Palm Support:Walnut Wrist Rest (Brass Inlay)|Mouse:54g CoreCraft Wireless (Brass Wheel)|Headset:Closed-Back Espresso Studio Over-Ear|Deskmat:900 x 400 mm CoreCraft Wool-Felt">
+            <figure class="gallery-figure">
+              <button type="button" class="gallery-trigger" aria-label="Open full preview and specifications for Tactile Desk Gear Kit">
+                <img
+                  src="images/setup-tactile-kit.jpg"
+                  alt="Angled overhead flat-lay photograph of the CoreCraft PC Tactile Desk Gear Kit arranged on a dark charcoal merino wool-felt deskmat stitched in bronze with the heat-pressed brushed-bronze CoreCraft PC hexagonal logo and lettering in the lower-right corner. Includes a custom 75-percent dark aluminum mechanical keyboard with cream, slate, and bronze PBT keycaps and a knurled brass volume knob, a beveled solid walnut wrist rest with a flush brass double-C monogram inlay, a matte-black wireless gaming mouse with a brass scroll wheel and bronze monogram, and dark espresso leatherette studio headphones."
+                  width="1200"
+                  height="800">
+                <span class="gallery-zoom-hint" aria-hidden="true">Expand +</span>
+              </button>
+              <figcaption class="gallery-caption">
+                <div class="card-meta-row">
+                  <span class="category-badge">Peripherals</span>
+                  <span class="scale-meta">4-Piece Kit</span>
+                </div>
+                <h3>Tactile Desk Gear Kit</h3>
+                <p>Coordinated peripheral suite with a 75-percent aluminum mechanical keyboard, walnut wrist rest, 54g wireless mouse, headphones, and branded mat.</p>
+                <ul class="spec-summary" aria-label="Key components">
+                  <li>75% Aluminum</li>
+                  <li>Walnut Rest</li>
+                  <li>54g Wireless</li>
+                </ul>
+                <div class="card-footer-row">
+                  <div class="price-block">
+                    <span class="price-caption">Starting from</span>
+                    <span class="price-tag">1,199 SAR</span>
+                  </div>
+                  <button type="button" class="card-inspect-btn" aria-label="Inspect specifications for Tactile Desk Gear Kit">
+                    View Specs
+                  </button>
+                </div>
+              </figcaption>
+            </figure>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta-banner" aria-labelledby="gallery-cta-heading">
+        <div>
+          <h2 id="gallery-cta-heading">Configure a Build Around Your Desk</h2>
+          <p>
+            Share your budget, target resolution, and case footprint. Our technicians confirm clearance, noise targets, and power headroom before anything is ordered.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a href="booking.html" class="btn-primary">Request a Custom Build</a>
+          <a href="faq.html" class="btn-secondary">Read Build FAQs</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Accessible Split Lightbox Dialog -->
+  <div
+    id="lightbox"
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-title"
+    aria-describedby="lightbox-desc"
+    hidden>
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <div class="lightbox-header-left">
+          <span id="lightbox-category" class="category-badge">Gaming Rig</span>
+          <p id="lightbox-counter" class="lightbox-counter" aria-live="polite">01 / 06</p>
+        </div>
+        <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close build preview">
+          Close &times;
+        </button>
+      </div>
+
+      <div class="lightbox-grid">
+        <div class="lightbox-stage">
+          <div class="lightbox-media">
+            <img
+              id="lightbox-img"
+              src="images/build-north-obsidian.jpg"
+              alt="Preview of Northline Obsidian mid-tower gaming PC."
+              width="1200"
+              height="800">
+          </div>
+          <div id="lightbox-thumbs" class="lightbox-thumbs" role="group" aria-label="Build preview thumbnails"></div>
+        </div>
+
+        <div class="lightbox-details">
+          <h2 id="lightbox-title" class="lightbox-title">Northline Obsidian</h2>
+          <div class="lightbox-price-row">
+            <p id="lightbox-price" class="lightbox-price">7,499 SAR</p>
+            <span id="lightbox-acoustics" class="status-pill">28 dBA Quiet &bull; In Stock</span>
+          </div>
+          <p id="lightbox-desc" class="lightbox-desc">
+            Walnut-slatted charcoal mid-tower featuring an ASUS ProArt GeForce RTX 5070 Ti and etched CoreCraft PC brass branding.
+          </p>
+          <h3 class="lightbox-specs-heading">Full Specification Sheet</h3>
+          <dl id="lightbox-specs" class="lightbox-specs">
+            <div class="spec-row">
+              <dt>CPU</dt>
+              <dd>Intel Core Ultra 7</dd>
+            </div>
+          </dl>
+          <div class="lightbox-cta-wrap">
+            <a id="lightbox-cta" href="booking.html" class="btn-primary">Request Similar Build</a>
+            <p class="lightbox-policy-note">Includes 2-year local warranty &amp; 7-day defect replacement.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lightbox-footer">
+        <p class="keyboard-tip">Arrows: switch &bull; Home/End: jump &bull; Swipe on mobile &bull; Esc: close</p>
+        <div class="lightbox-nav-buttons">
+          <button type="button" id="lightbox-prev" class="btn-secondary">&larr; Previous</button>
+          <button type="button" id="lightbox-next" class="btn-secondary">Next &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>CoreCraft PC</h2>
+          <p>Hand-built gaming systems, quiet creator workstations, and tactile desk gear engineered for clean thermals and long-term reliability.</p>
+        </div>
+        <div>
+          <h2>Storefront</h2>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="catalog.html">Hardware Catalog</a></li>
+            <li><a href="pricing.html">Build Pricing</a></li>
+            <li><a href="gallery.html">Build Gallery</a></li>
+            <li><a href="news.html">Hardware News</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Client Care</h2>
+          <ul class="footer-links">
+            <li><a href="booking.html">Request a Custom Build</a></li>
+            <li><a href="faq.html">Frequently Asked Questions</a></li>
+            <li><a href="support.html">Support &amp; Accessibility</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="about.html">About CoreCraft PC</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 CoreCraft PC &mdash; CS3810 Web Development Project</span>
+        <span>Umm Al-Qura University &bull; College of Computing</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

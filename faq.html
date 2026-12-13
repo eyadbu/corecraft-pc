@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<!--
+  File: faq.html
+  Team Member: Eyad Bushnaq - 446001832 (Member 4)
+  Course: CS3810: Web Development - Lab 8 (Course Project: CoreCraft PC)
+  Description:
+    Self-service FAQ knowledge center combining upfront policy summary numbers,
+    multi-term synonym-aware keyword search with inline validation (zero alert,
+    zero innerHTML), one-click popular search chips, topic filter pills with
+    counts, Expand/Collapse All controls, and WAI-ARIA keyboard accordions.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Answers to common questions about CoreCraft PC build turnaround, BIOS and thermal testing, 2-year local warranty, safe KSA shipping, and compatibility.">
+  <title>Frequently Asked Questions | CoreCraft PC</title>
+  <link rel="icon" type="image/svg+xml" href="images/corecraft-logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/media.css">
+  <script src="js/interactive.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-bar">
+        <a href="index.html" class="brand-logo">
+          <img src="images/corecraft-logo.svg" alt="" width="30" height="30" class="brand-mark" aria-hidden="true">
+          <span>Core<span class="brand-accent">Craft</span> PC</span>
+        </a>
+        <p class="brand-tagline">Bespoke Rigs &bull; Workstations &bull; Desk Hardware</p>
+      </div>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="catalog.html">Catalog</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="faq.html" aria-current="page">FAQ</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="booking.html">Custom Build</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <div class="container">
+      <section class="page-hero" aria-labelledby="faq-page-title">
+        <p class="eyebrow">Client Knowledge Center</p>
+        <h1 id="faq-page-title">Frequently Asked Questions</h1>
+        <p class="lead">
+          Plain-language policies on assembly times, thermal testing, local warranty coverage, safe GPU shipping, and hardware compatibility. Search by symptom, spec, or keyword below.
+        </p>
+      </section>
+
+      <ul class="assurance-strip" aria-label="Key store policy summary">
+        <li>
+          <span class="assurance-value">2&ndash;3 Days</span>
+          <span class="assurance-label">Standard build turnaround</span>
+        </li>
+        <li>
+          <span class="assurance-value">2 Years</span>
+          <span class="assurance-label">Local parts &amp; labor warranty</span>
+        </li>
+        <li>
+          <span class="assurance-value">14 Days</span>
+          <span class="assurance-label">Unopened return window</span>
+        </li>
+        <li>
+          <span class="assurance-value">7-Day Swap</span>
+          <span class="assurance-label">Free pickup on defective builds</span>
+        </li>
+      </ul>
+
+      <section class="controls-panel" aria-labelledby="faq-controls-heading">
+        <h2 id="faq-controls-heading" class="sr-only">Search and filter frequently asked questions</h2>
+
+        <form id="faq-search-form" class="faq-search-form" novalidate>
+          <label for="faq-search" class="search-label">Search by keyword, part, or question</label>
+          <div class="search-input-row">
+            <input
+              type="search"
+              id="faq-search"
+              name="keyword"
+              class="search-input"
+              maxlength="85"
+              placeholder="Try: warranty, GPU foam, BIOS, refund, 1440p, upgrade RAM..."
+              aria-describedby="faq-search-error">
+            <button type="submit" class="btn-primary">Search</button>
+            <button type="button" id="faq-clear" class="btn-secondary">Reset</button>
+          </div>
+          <div id="faq-suggestions" class="search-suggestions" role="group" aria-label="Popular search keywords">
+            <span class="suggestions-label">Popular:</span>
+            <button type="button" class="chip-btn" data-query="warranty">warranty</button>
+            <button type="button" class="chip-btn" data-query="shipping">shipping</button>
+            <button type="button" class="chip-btn" data-query="refund">refund</button>
+            <button type="button" class="chip-btn" data-query="BIOS">BIOS</button>
+            <button type="button" class="chip-btn" data-query="upgrade RAM">upgrade RAM</button>
+            <button type="button" class="chip-btn" data-query="1440p">1440p</button>
+          </div>
+          <p id="faq-search-error" class="search-error" role="alert" hidden></p>
+        </form>
+
+        <p class="controls-label" id="faq-filter-label">Browse by Topic</p>
+        <div class="filter-toolbar" data-filter-group="faq" role="group" aria-labelledby="faq-filter-label">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">
+            All Topics <span class="filter-count">(10)</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="builds" aria-pressed="false">
+            Custom Builds <span class="filter-count">(3)</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="warranty" aria-pressed="false">
+            Warranty &amp; Returns <span class="filter-count">(3)</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="shipping" aria-pressed="false">
+            Shipping &amp; Delivery <span class="filter-count">(2)</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="compatibility" aria-pressed="false">
+            Compatibility &amp; Support <span class="filter-count">(2)</span>
+          </button>
+        </div>
+
+        <div class="controls-footer-row">
+          <p id="faq-status" class="status-message" aria-live="polite">
+            Showing 10 of 10 questions
+          </p>
+          <p class="status-hint">Keyboard: Arrow Up/Down, Home, End move between questions.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="faq-list-heading">
+        <div class="section-header-row">
+          <h2 id="faq-list-heading" class="section-heading">Answers &amp; Guides</h2>
+          <div class="accordion-bulk-actions">
+            <button type="button" id="faq-expand-all" class="btn-secondary">Expand All</button>
+            <button type="button" id="faq-collapse-all" class="btn-secondary">Collapse All</button>
+          </div>
+        </div>
+
+        <div id="faq-list" class="accordion-list">
+          <article class="accordion-item" data-category="builds" data-keywords="assembly time days ready order turnaround lead fast express wait how long">
+            <h3 class="accordion-heading">
+              <button
+                type="button"
+                class="accordion-trigger"
+                id="faq-btn-1"
+                aria-expanded="false"
+                aria-controls="faq-panel-1">
+                <span class="accordion-title-wrap">
+                  <span class="accordion-topic">Custom Builds</span>
+                  <span>How long does it take to assemble and test a custom PC?</span>
+                </span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div
+              id="faq-panel-1"
+              class="accordion-panel"
+              role="region"
+              aria-labelledby="faq-btn-1"
+              hidden>
+              <p>Standard custom builds are assembled, cable-routed, updated, and stress-tested within 2 to 3 business days. Systems built to order with dual GPUs or special-request parts typically finish in 4 to 5 business days. Before dispatch, we send you thermal log screenshots and photos of the finished interior.</p>
+            </div>
+          </article>
+          <article class="accordion-item" data-category="builds" data-keywords="stress test benchmark bios xmp expo drivers windows os install noise silent fan curve temperature">
+            <h3 class="accordion-heading">
+              <button
+                type="button"
+                class="accordion-trigger"
+                id="faq-btn-2"
+                aria-expanded="false"
+                aria-controls="faq-panel-2">
+                <span class="accordion-title-wrap">
+                  <span class="accordion-topic">Custom Builds</span>
+                  <span>What testing and setup do you complete before delivery?</span>
+                </span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div
+              id="faq-panel-2"
+              class="accordion-panel"
+              role="region"
+              aria-labelledby="faq-btn-2"
+              hidden>
+              <p>Every tower receives a motherboard BIOS update, DDR5 XMP or EXPO memory tuning, custom acoustic fan curves calibrated for low noise (25 to 28 dBA idle), and a 60-minute combined CPU and GPU burn-in test. If you include an operating system license in your booking, we also install it with current chipset and display drivers.</p>
+            </div>
+          </article>
+          <article class="accordion-item" data-category="builds" data-keywords="bring my own parts byop gpu graphics card ssd nvme assembly fee existing owned">
+            <h3 class="accordion-heading">
+              <button
+                type="button"
+                class="accordion-trigger"
+                id="faq-btn-3"
+                aria-expanded="false"
+                aria-controls="faq-panel-3">
+                <span class="accordion-title-wrap">
+                  <span class="accordion-topic">Custom Builds</span>
+                  <span>Can I supply my own graphics card or SSD for a build?</span>
+                </span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div
+              id="faq-panel-3"
+              class="accordion-panel"
+              role="region"
+              aria-labelledby="faq-btn-3"
+              hidden>
+              <p>Yes. You may provide up to two sealed or verified working components—such as an existing graphics card or NVMe drive—and our technicians will install and test them inside your new CoreCraft PC order. List any owned parts on the Custom Build request page so we verify chassis clearance and power cables in advance.</p>
+            </div>
+          </article>
+          <article class="accordion-item" data-category="warranty" data-keywords="warranty coverage years labor parts repair guarantee broken fix workshop service">
+            <h3 class="accordion-heading">
+              <button
+                type="button"
+                class="accordion-trigger"
+                id="faq-btn-4"
+                aria-expanded="false"
+                aria-controls="faq-panel-4">
+                <span class="accordion-title-wrap">
+                  <span class="accordion-topic">Warranty & Returns</span>
+                  <span>What warranty comes with a CoreCraft PC system?</span>
+                </span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div
+              id="faq-panel-4"
+              class="accordion-panel"
+              role="region"
+              aria-labelledby="faq-btn-4"
+              hidden>
+              <p>Every complete desktop includes a 2-year local parts-and-labor warranty serviced directly at our workshop—no international shipping required. Components carrying longer manufacturer terms (such as 3-year graphics cards or 7-to-10-year power supplies) keep their full official coverage, and we assist with claim paperwork.</p>
+            </div>
+          </article>
+          <article class="accordion-item" data-category="warranty" data-keywords="return policy refund unopened exchange cancel doa defective money back faulty damaged">
+            <h3 class="accordion-heading">
+              <button
+                type="button"
+                class="accordion-trigger"
+                id="faq-btn-5"
+                aria-expanded="false"
+                aria-controls="faq-panel-5">
+                <span class="accordion-title-wrap">
+                  <span class="accordion-topic">Warranty & Returns</span>
+                  <span>What is your return, cancellation, and defect policy?</span>
+                </span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div
+              id="faq-panel-5"
+              class="accordion-panel"
+              role="region"
+              aria-labelledby="faq-btn-5"
+              hidden>
+              <p>Orders may be cancelled for a full refund at any point before assembly begins. Unopened peripherals and standalone parts can be returned or exchanged within 14 days of delivery. If a completed desktop arrives with any hardware defect within 7 days, we cover return pickup and provide priority repair or direct component replacement.</p>
+            </div>
+          </article>
+          <article class="accordion-item" data-category="warranty" data-keywords="upgrade open glass panel void warranty sticker ram memory corsair dominator trident z5 ssd storage dust clean">
+            <h3 class="accordion-heading">
+              <button
+                type="button"
+                class="accordion-trigger"
+                id="faq-btn-6"
+                aria-expanded="false"
+                aria-controls="faq-panel-6">
+                <span class="accordion-title-wrap">
+                  <span class="accordion-topic">Warranty & Returns</span>
+                  <span>Will opening the side panel to add RAM or an extra SSD void my warranty?</span>
+                </span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div
+              id="faq-panel-6"
+              class="accordion-panel"
+              role="region"
+              aria-labelledby="faq-btn-6"
+              hidden>
+              <p>No. You are free to open the chassis to rinse magnetic dust filters, expand DDR5 memory, or install additional M.2 storage. Your warranty remains completely valid on all original hardware provided no physical, electrical, or liquid damage happens during the upgrade.</p>
+            </div>
+          </article>
+          <article class="accordion-item" data-category="shipping" data-keywords="shipping packaging gpu foam saudi arabia ksa makkah jeddah riyadh safe delivery courier insured">
+            <h3 class="accordion-heading">
+              <button
+                type="button"
+                class="accordion-trigger"
+                id="faq-btn-7"
+                aria-expanded="false"
+                aria-controls="faq-panel-7">
+                <span class="accordion-title-wrap">
+                  <span class="accordion-topic">Shipping & Delivery</span>
+                  <span>How do you protect heavy graphics cards during shipping?</span>
+                </span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div
+              id="faq-panel-7"
+              class="accordion-panel"
+              role="region"
+              aria-labelledby="faq-btn-7"
+              hidden>
+              <p>Inside every shipped tower we fit an expanding anti-static transit foam pack that cushions the graphics card and CPU cooler against vibration. The system is then double-boxed with high-density corner guards and sent via insured door-to-door courier across Saudi Arabia, including Makkah, Jeddah, Riyadh, and the Eastern Province.</p>
+            </div>
+          </article>
+          <article class="accordion-item" data-category="shipping" data-keywords="pickup store branch tracking original boxes cables spare screws antennas manuals">
+            <h3 class="accordion-heading">
+              <button
+                type="button"
+                class="accordion-trigger"
+                id="faq-btn-8"
+                aria-expanded="false"
+                aria-controls="faq-panel-8">
+                <span class="accordion-title-wrap">
+                  <span class="accordion-topic">Shipping & Delivery</span>
+                  <span>Do I receive the original component boxes and spare cables?</span>
+                </span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div
+              id="faq-panel-8"
+              class="accordion-panel"
+              role="region"
+              aria-labelledby="faq-btn-8"
+              hidden>
+              <p>Yes. Local pickup orders include all original component boxes along with spare modular PSU cables, mounting screws, Wi-Fi antennas, and manuals. For courier delivery, we pack every spare cable, bracket, manual, and printed warranty sheet neatly inside the motherboard box to keep parcel weight and risk low.</p>
+            </div>
+          </article>
+          <article class="accordion-item" data-category="compatibility" data-keywords="bottleneck psu wattage clearance compatibility check fit socket motherboard ddr5 atx 3.1">
+            <h3 class="accordion-heading">
+              <button
+                type="button"
+                class="accordion-trigger"
+                id="faq-btn-9"
+                aria-expanded="false"
+                aria-controls="faq-panel-9">
+                <span class="accordion-title-wrap">
+                  <span class="accordion-topic">Compatibility & Support</span>
+                  <span>How do I know if the parts I choose are fully compatible?</span>
+                </span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div
+              id="faq-panel-9"
+              class="accordion-panel"
+              role="region"
+              aria-labelledby="faq-btn-9"
+              hidden>
+              <p>Our technicians manually audit every component list before finalizing an invoice—checking CPU socket and BIOS support, memory height beneath coolers, graphics card length inside compact cases like the Era 10L, and ATX 3.1 power supply wattage headroom. If we catch a bottleneck or smarter-value option, we notify you first.</p>
+            </div>
+          </article>
+          <article class="accordion-item" data-category="compatibility" data-keywords="monitor resolution 1080p 1440p 4k 240hz oled fps recommendation gaming proart asus gigabyte aero rtx 5070 ti 5090 ai blender">
+            <h3 class="accordion-heading">
+              <button
+                type="button"
+                class="accordion-trigger"
+                id="faq-btn-10"
+                aria-expanded="false"
+                aria-controls="faq-panel-10">
+                <span class="accordion-title-wrap">
+                  <span class="accordion-topic">Compatibility & Support</span>
+                  <span>Which graphics card tier should I pick for 1440p 240Hz gaming or AI work?</span>
+                </span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div
+              id="faq-panel-10"
+              class="accordion-panel"
+              role="region"
+              aria-labelledby="faq-btn-10"
+              hidden>
+              <p>For crisp 1440p gaming between 120 and 240 FPS in modern releases, pair a 12GB to 16GB GPU with a strong 6- or 8-core processor and 32GB DDR5—such as the Chalk Studio Panoramic or Northline Obsidian builds in our gallery. For heavy 4K video grading, 3D rendering, or local AI models requiring high VRAM, step up to the Monolith Dual-GPU Pro workstation.</p>
+            </div>
+          </article>
+        </div>
+
+        <div id="faq-empty" class="empty-state" role="status" hidden>
+          <p>
+            No matching answers were found<span id="faq-empty-query"></span>. Try a shorter keyword or reach out directly to our build desk.
+          </p>
+          <div class="empty-actions">
+            <button type="button" id="faq-empty-reset" class="btn-secondary">Show All 10 Questions</button>
+            <a href="contact.html" class="btn-primary">Ask a Specialist</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-banner" aria-labelledby="faq-cta-heading">
+        <div>
+          <h2 id="faq-cta-heading">Need Advice on a Specific Part List?</h2>
+          <p>
+            Send us your target games, software, or preferred form factor and we will reply with a checked recommendation—or compare completed builds in the gallery.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a href="contact.html" class="btn-primary">Contact Our Team</a>
+          <a href="gallery.html" class="btn-secondary">Browse Build Gallery</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>CoreCraft PC</h2>
+          <p>Hand-built gaming systems, quiet creator workstations, and tactile desk gear engineered for clean thermals and long-term reliability.</p>
+        </div>
+        <div>
+          <h2>Storefront</h2>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="catalog.html">Hardware Catalog</a></li>
+            <li><a href="pricing.html">Build Pricing</a></li>
+            <li><a href="gallery.html">Build Gallery</a></li>
+            <li><a href="news.html">Hardware News</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Client Care</h2>
+          <ul class="footer-links">
+            <li><a href="booking.html">Request a Custom Build</a></li>
+            <li><a href="faq.html">Frequently Asked Questions</a></li>
+            <li><a href="support.html">Support &amp; Accessibility</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="about.html">About CoreCraft PC</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 CoreCraft PC &mdash; CS3810 Web Development Project</span>
+        <span>Umm Al-Qura University &bull; College of Computing</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
