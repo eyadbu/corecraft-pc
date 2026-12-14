@@ -77,3 +77,4 @@ corecraft-pc/
 - **Semantic HTML5 & WAI-ARIA:** Landmarks (`<header>`, `<nav>`, `<main>`, `<footer>`), skip-to-content link, `<table aria-describedby>` with `<caption>`, `<th scope="col|row">`, `<tfoot>` live summaries, `aria-pressed`, `aria-sort`, and `aria-live="polite"` status regions.
 - **Defensive, Zero-Injection JavaScript:** Strict IIFE encapsulation (`"use strict"`), delegated event listeners (`addEventListener`), zero inline handlers, zero `alert()` pop-ups, and zero `innerHTML` mutations (exclusively uses `textContent` and `document.createElement`).
 - **Dark & Light Theme Ready:** All component rules in `css/components.css` reference `css/base.css` custom properties with fallbacks, supporting both the default **Warm Obsidian** palette and the **Warm Linen** light theme (`html[data-theme="light"]`).
+ 
