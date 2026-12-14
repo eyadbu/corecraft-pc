@@ -164,6 +164,25 @@
   gap: 0.38rem;
 }
 
+/* Monochrome Vector Category & Filter Symbols */
+.category-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+}
+
+.cat-symbol {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  display: inline-block;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 /* Live Build Shortlist / Quote Estimate Tray */
 .estimate-tray {
   margin-bottom: 1.85rem;
@@ -331,7 +350,22 @@
   overflow: hidden;
 }
 
-.product-media img {
+.product-media-btn,
+.tier-media-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background-color: var(--bg-inset, #181614);
+  cursor: pointer;
+  text-align: left;
+  overflow: hidden;
+}
+
+.product-media img,
+.tier-media-btn img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -339,8 +373,27 @@
   transition: transform 0.35s ease;
 }
 
-.product-card:hover .product-media img {
+.product-card:hover .product-media img,
+.product-media-btn:focus img,
+.tier-card:hover .tier-media-btn img,
+.tier-media-btn:focus img {
   transform: scale(1.03);
+}
+
+.media-inspect-hint {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-xs, 4px);
+  background-color: rgba(20, 19, 17, 0.92);
+  border: 1px solid var(--accent, #D4A373);
+  color: #F2EDE4;
+  font-family: var(--font-mono, "Consolas"), monospace;
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 /* Availability & Stock Status Badges */
@@ -411,6 +464,23 @@
   font-size: 1.25rem;
   line-height: 1.26;
   color: var(--text-primary, #F2EDE4);
+}
+
+.product-title-btn,
+.tier-title-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.16s ease;
+}
+
+.product-title-btn:hover,
+.tier-title-btn:hover {
+  color: var(--accent, #D4A373);
 }
 
 .product-desc {
@@ -521,11 +591,33 @@
   background-color: var(--bg-surface, #23201C);
   border: 1px solid var(--border-subtle, #342F29);
   border-radius: var(--radius-md, 10px);
-  padding: 1.55rem 1.5rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tier-media {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  background-color: var(--bg-inset, #181614);
+  border-bottom: 1px solid var(--border-subtle, #342F29);
+  overflow: hidden;
+}
+
+.tier-media .stock-badge {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.8rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.38);
+}
+
+.tier-body {
+  padding: 1.4rem 1.45rem 1.45rem;
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  flex-grow: 1;
 }
 
 .tier-card:hover {
@@ -654,7 +746,6 @@
 .table-scroll-wrap {
   width: 100%;
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
 }
 
 .data-table {
@@ -686,12 +777,12 @@
   background-color: var(--bg-inset, #181614);
   color: var(--text-muted, #A69C8E);
   font-family: var(--font-mono, "Consolas"), monospace;
-  font-size: 0.73rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   text-align: left;
-  padding: 0.82rem 0.78rem;
+  padding: 0.82rem 0.65rem;
   border-bottom: 2px solid var(--border-subtle, #342F29);
   white-space: nowrap;
   vertical-align: middle;
@@ -708,7 +799,7 @@
 .data-table tbody td.col-action,
 .data-table tfoot td.col-action {
   text-align: center;
-  width: 108px;
+  width: 98px;
   white-space: nowrap;
 }
 
@@ -779,41 +870,106 @@
 
 .data-table tbody th[scope="row"] {
   text-align: left;
-  padding: 0.9rem 0.78rem;
+  padding: 0.82rem 0.65rem;
   vertical-align: middle;
   font-weight: 700;
   color: var(--text-primary, #F2EDE4);
 }
 
+.row-inspect-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.68rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.row-thumb-wrap {
+  width: 66px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: var(--radius-xs, 4px);
+  border: 1px solid var(--border-subtle, #342F29);
+  background-color: var(--bg-inset, #181614);
+  overflow: hidden;
+  transition: border-color 0.18s ease;
+}
+
+.row-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+.row-inspect-btn:hover .row-thumb-wrap,
+.row-inspect-btn:focus .row-thumb-wrap {
+  border-color: var(--accent, #D4A373);
+}
+
+.row-inspect-btn:hover .row-thumb,
+.row-inspect-btn:focus .row-thumb {
+  transform: scale(1.06);
+}
+
+.row-item-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
 .row-item-title {
   display: block;
   font-family: var(--font-display, "Bahnschrift"), sans-serif;
-  font-size: 1.01rem;
-  line-height: 1.3;
+  font-size: 0.98rem;
+  line-height: 1.28;
   color: var(--text-primary, #F2EDE4);
+  transition: color 0.16s ease;
+}
+
+.row-inspect-btn:hover .row-item-title,
+.row-inspect-btn:focus .row-item-title {
+  color: var(--accent, #D4A373);
+  text-decoration: underline;
+}
+
+.row-inspect-cue {
+  display: inline-block;
+  margin-left: 0.3rem;
+  font-family: var(--font-mono, "Consolas"), monospace;
+  font-size: 0.7rem;
+  color: var(--accent, #D4A373);
+  opacity: 0.85;
 }
 
 .row-item-sku {
   display: block;
   margin-top: 0.18rem;
   font-family: var(--font-mono, "Consolas"), monospace;
-  font-size: 0.73rem;
+  font-size: 0.72rem;
   font-weight: 400;
   color: var(--text-muted, #A69C8E);
   font-variant-numeric: tabular-nums;
 }
 
 .data-table tbody td {
-  padding: 0.9rem 0.78rem;
+  padding: 0.82rem 0.65rem;
   vertical-align: middle;
   color: var(--text-secondary, #C9C0B3);
 }
 
 .cell-specs {
-  min-width: 210px;
-  max-width: 32ch;
-  font-size: 0.85rem;
-  line-height: 1.48;
+  min-width: 180px;
+  max-width: 27ch;
+  font-size: 0.84rem;
+  line-height: 1.46;
 }
 
 .cell-mono {
@@ -848,7 +1004,7 @@
 .data-table tfoot td {
   background-color: var(--bg-elevated, #1C1A17);
   border-top: 2px solid var(--accent, #D4A373);
-  padding: 0.95rem 0.78rem;
+  padding: 0.9rem 0.65rem;
   vertical-align: middle;
   color: var(--text-primary, #F2EDE4);
 }
@@ -885,7 +1041,426 @@
 }
 
 /* ==========================================================================
-   6. Responsive Breakpoints
+   6. Deep-Spec Configurator Modal & Quote Summary Sheet Modal
+   ========================================================================== */
+.config-modal {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 920;
+  background-color: var(--backdrop-bg, rgba(10, 9, 8, 0.88));
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 1.25rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.config-modal[hidden] {
+  display: none;
+}
+
+.config-dialog {
+  width: 100%;
+  max-width: 1060px;
+  min-width: 0;
+  margin: auto 0;
+  background-color: var(--bg-surface, #23201C);
+  border: 1px solid var(--border-strong, #5C5349);
+  border-radius: var(--radius-md, 10px);
+  overflow: hidden;
+  box-shadow: var(--shadow-modal, 0 28px 64px rgba(0, 0, 0, 0.65));
+}
+
+.quote-dialog {
+  max-width: 740px;
+}
+
+.config-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.35rem;
+  background-color: var(--bg-elevated, #1C1A17);
+  border-bottom: 1px solid var(--border-subtle, #342F29);
+}
+
+.config-header-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.config-sku-pill {
+  font-family: var(--font-mono, "Consolas"), monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted, #A69C8E);
+  font-variant-numeric: tabular-nums;
+}
+
+.config-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+}
+
+.config-stage {
+  min-width: 0;
+  padding: 1.35rem 1.45rem;
+  background-color: var(--bg-inset, #181614);
+  border-right: 1px solid var(--border-subtle, #342F29);
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.config-media-frame {
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid var(--border-subtle, #342F29);
+  background-color: var(--bg-page, #141311);
+  overflow: hidden;
+}
+
+.config-media-frame img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  display: block;
+}
+
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.telemetry-box {
+  padding: 0.6rem 0.72rem;
+  border-radius: var(--radius-xs, 4px);
+  background-color: var(--bg-elevated, #1C1A17);
+  border: 1px solid var(--border-subtle, #342F29);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.telemetry-label {
+  font-family: var(--font-mono, "Consolas"), monospace;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted, #A69C8E);
+}
+
+.telemetry-value {
+  font-family: var(--font-mono, "Consolas"), monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-primary, #F2EDE4);
+}
+
+.config-deep-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--text-secondary, #C9C0B3);
+}
+
+.config-panel {
+  min-width: 0;
+  padding: 1.35rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.config-title {
+  margin: 0;
+  font-size: 1.48rem;
+  line-height: 1.22;
+  color: var(--text-primary, #F2EDE4);
+}
+
+.config-price-bar {
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-xs, 4px);
+  background-color: var(--bg-inset, #181614);
+  border: 1px solid var(--border-subtle, #342F29);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.config-live-price {
+  margin: 0;
+  font-family: var(--font-mono, "Consolas"), monospace;
+  font-size: 1.34rem;
+  font-weight: 700;
+  color: var(--accent, #D4A373);
+  font-variant-numeric: tabular-nums;
+}
+
+.config-price-meta {
+  margin: 0.12rem 0 0;
+  font-family: var(--font-mono, "Consolas"), monospace;
+  font-size: 0.74rem;
+  color: var(--text-muted, #A69C8E);
+  font-variant-numeric: tabular-nums;
+}
+
+.config-section-label {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-mono, "Consolas"), monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted, #A69C8E);
+}
+
+.config-spec-list {
+  margin: 0;
+  border-top: 1px solid var(--border-subtle, #342F29);
+}
+
+.config-options-box {
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm, 6px);
+  background-color: var(--bg-elevated, #1C1A17);
+  border: 1px solid var(--border-subtle, #342F29);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.config-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.config-field label {
+  font-family: var(--font-mono, "Consolas"), monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary, #C9C0B3);
+}
+
+.config-field .sort-select {
+  width: 100%;
+  min-height: 42px;
+}
+
+.config-added-banner {
+  margin: 0;
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radius-xs, 4px);
+  background-color: var(--ok-bg, #1A2820);
+  border: 1px solid var(--ok-border, #3E6B52);
+  color: var(--ok-text, #B5DEC5);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.config-added-banner[hidden] {
+  display: none;
+}
+
+.config-actions {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.config-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.85rem 1.35rem;
+  background-color: var(--bg-elevated, #1C1A17);
+  border-top: 1px solid var(--border-subtle, #342F29);
+}
+
+/* Quote Summary Modal Body */
+.quote-body {
+  padding: 1.4rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.quote-intro-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+}
+
+.quote-ref-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--radius-xs, 4px);
+  background-color: var(--accent-tint, #30251B);
+  border: 1px solid var(--accent, #D4A373);
+  color: var(--accent-tint-text, #EBD0B3);
+  font-family: var(--font-mono, "Consolas"), monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.quote-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.quote-line {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm, 6px);
+  background-color: var(--bg-inset, #181614);
+  border: 1px solid var(--border-subtle, #342F29);
+}
+
+.quote-line-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.quote-line-thumb {
+  width: 56px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: var(--radius-xs, 4px);
+  border: 1px solid var(--border-subtle, #342F29);
+  object-fit: cover;
+  display: block;
+}
+
+.quote-line-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.quote-line-title {
+  margin: 0;
+  font-family: var(--font-display, "Bahnschrift"), sans-serif;
+  font-size: 1.03rem;
+  font-weight: 700;
+  color: var(--text-primary, #F2EDE4);
+}
+
+.quote-line-meta {
+  margin: 0;
+  font-family: var(--font-mono, "Consolas"), monospace;
+  font-size: 0.75rem;
+  color: var(--text-muted, #A69C8E);
+}
+
+.quote-line-config {
+  margin: 0.15rem 0 0;
+  font-size: 0.84rem;
+  color: var(--text-secondary, #C9C0B3);
+}
+
+.quote-line-right {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.quote-line-price {
+  font-family: var(--font-mono, "Consolas"), monospace;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--accent, #D4A373);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.quote-totals-box {
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-sm, 6px);
+  background-color: var(--bg-elevated, #1C1A17);
+  border: 1px solid var(--border-strong, #5C5349);
+  display: grid;
+  gap: 0.45rem;
+}
+
+.quote-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.92rem;
+  color: var(--text-secondary, #C9C0B3);
+}
+
+.quote-total-row.is-grand {
+  margin-top: 0.3rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border-subtle, #342F29);
+  font-weight: 700;
+  font-size: 1.08rem;
+  color: var(--text-primary, #F2EDE4);
+}
+
+.quote-total-row.is-grand strong {
+  font-family: var(--font-mono, "Consolas"), monospace;
+  color: var(--accent, #D4A373);
+  font-size: 1.24rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.quote-empty-note {
+  margin: 0;
+  padding: 1.5rem 1rem;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px dashed var(--border-strong, #5C5349);
+  background-color: var(--bg-inset, #181614);
+  text-align: center;
+  color: var(--text-secondary, #C9C0B3);
+}
+
+.quote-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.quote-utility-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ==========================================================================
+   7. Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 1020px) {
   .tier-grid {
@@ -907,6 +1482,15 @@
 
   .catalog-grid.is-list-view .product-spec-item dd {
     text-align: right;
+  }
+
+  .config-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .config-stage {
+    border-right: 0;
+    border-bottom: 1px solid var(--border-subtle, #342F29);
   }
 }
 
@@ -944,5 +1528,17 @@
 
   .estimate-price-stack {
     align-items: flex-start;
+  }
+
+  .telemetry-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .config-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .quote-line {
+    flex-direction: column;
   }
 }

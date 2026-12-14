@@ -91,15 +91,21 @@ no embedded text overlays or watermarks, warm 2700K obsidian/bronze lighting):
 
 8. MEMBER 2 SHARED COMPONENTS & CATALOG ASSETS (Meshal — Member 2)
 ------------------------------------------------------------------
-  - css/components.css : Reusable product cards (.product-card), build tier
-                         cards (.tier-card), semantic data/pricing tables
-                         (.data-table), sortable column headers, badges,
+  - css/components.css : Reusable product cards (.product-card), photo-backed
+                         build tier cards (.tier-card), semantic data/pricing
+                         tables (.data-table), sortable headers, status badges,
                          button variants (.btn-sm, .btn-ghost, .btn-group),
-                         and in-place shortlist/quote trays.
+                         in-place shortlist/quote trays, and split configurator
+                         + quote summary modals (.config-modal).
   - js/filter.js       : Live instant search, multi-criteria filtering, column
-                         sorting, 15% KSA VAT toggle, and in-place DOM quote
-                         updates for catalog.html and pricing.html (safely
-                         exits with 0 errors on other pages).
-  - images/catalog/    : 3:2 (1200 x 800 px) studio component photos for
-                         standalone GPUs, CPU/motherboard bundles, DDR5/NVMe,
-                         cooling/PSU kits, chassis, and OLED displays.
+                         sorting, 15% KSA VAT toggle, deep-spec configurator
+                         modal (#item-modal), 7-day price-lock quote summary
+                         modal (#quote-modal), and in-place DOM updates for
+                         catalog.html and pricing.html (0 errors elsewhere).
+  - images/catalog/    : 12 x 3:2 (1200 x 800 px) studio component photos:
+                         part-gpu-proart.jpg, part-gpu-5080.jpg,
+                         part-cpu-motherboard.jpg, part-itx-bundle.jpg,
+                         part-ddr5-32gb.jpg, part-ddr5-nvme.jpg,
+                         part-ddr5-128gb.jpg, part-nvme-4tb.jpg,
+                         part-aio-psu.jpg, part-air-1600w.jpg,
+                         part-chassis-walnut.jpg, part-monitor-oled.jpg.

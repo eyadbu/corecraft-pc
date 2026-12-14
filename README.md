@@ -27,21 +27,27 @@ corecraft-pc/
 │
 ├── css/
 │   ├── base.css                  # Core tokens (dark + light theme), typography, header & footer
-│   ├── components.css            # [Member 2] Product/tier cards, data tables, badges & button variants
+│   ├── components.css            # [Member 2] Product/tier cards, data tables, badges, buttons & configurator modals
 │   └── media.css                 # [Member 4] Assurance strips, filter toolbars, gallery & accordions
 │
 ├── js/
-│   ├── filter.js                 # [Member 2] Instant search, multi-filter, table sort, VAT & quote tray
+│   ├── filter.js                 # [Member 2] Instant search, multi-filter, table sort, VAT, live configurator & quote modal
 │   └── interactive.js            # [Member 4] Gallery filter/sort, accessible lightbox & FAQ accordion
 │
 ├── images/
 │   ├── corecraft-logo.svg        # Hexagonal interlocking double-C brushed-bronze emblem
 │   ├── build-*.jpg / setup-*.jpg # 3:2 (1200x800) signature build & desk setup studio photos
-│   └── catalog/                  # [Member 2] 3:2 (1200x800) standalone hardware component renders
+│   └── catalog/                  # [Member 2] 12 x 3:2 (1200x800) standalone hardware component renders
 │       ├── part-gpu-proart.jpg
+│       ├── part-gpu-5080.jpg
 │       ├── part-cpu-motherboard.jpg
+│       ├── part-itx-bundle.jpg
+│       ├── part-ddr5-32gb.jpg
 │       ├── part-ddr5-nvme.jpg
+│       ├── part-ddr5-128gb.jpg
+│       ├── part-nvme-4tb.jpg
 │       ├── part-aio-psu.jpg
+│       ├── part-air-1600w.jpg
 │       ├── part-chassis-walnut.jpg
 │       └── part-monitor-oled.jpg
 │
