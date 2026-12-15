@@ -28,11 +28,13 @@ corecraft-pc/
 ├── css/
 │   ├── base.css                  # Core tokens (dark + light theme), typography, header & footer
 │   ├── components.css            # [Member 2] Product/tier cards, data tables, badges, buttons & configurator modals
+│   ├── forms.css                 # [Member 3] Responsive forms, input states & inline validation messages
 │   └── media.css                 # [Member 4] Assurance strips, filter toolbars, gallery & accordions
 │
 ├── js/
 │   ├── filter.js                 # [Member 2] Instant search, multi-filter, table sort, VAT, live configurator & quote modal
-│   └── interactive.js            # [Member 4] Gallery filter/sort, accessible lightbox & FAQ accordion
+│   ├── interactive.js            # [Member 4] Gallery filter/sort, accessible lightbox & FAQ accordion
+│   └── validation.js             # [Member 3] Client-side form validation & safe URL pre-filling
 │
 ├── images/
 │   ├── corecraft-logo.svg        # Hexagonal interlocking double-C brushed-bronze emblem
@@ -66,7 +68,7 @@ corecraft-pc/
 | :--- | :--- | :--- | :--- | :--- |
 | **Member 1** | `index.html`, `about.html` | `css/base.css` | — | Shared 10-page `<header>` and `<footer>` shell |
 | **Member 2 (Meshal Hakami)** | `catalog.html`, `pricing.html` | `css/components.css` | `js/filter.js` | Deep-links selected parts/tiers to `booking.html?build=...` & `booking.html?items=...` |
-| **Member 3** | `booking.html`, `contact.html` | `css/forms.css` | `js/validation.js` | Can pre-fill custom build selections from URL query parameters |
+| **Member 3 (Abdullah Al-Subhi)** | `booking.html`, `contact.html` | `css/forms.css` | `js/validation.js` | Safely pre-fills build selections from `?build=` or `?items=` and validates imported quote information from `?total=` and `?ref=CC-QTE-XXXX`. Provides accessible inline form validation and demo-only submission handling. |
 | **Member 4 (Eyad Bushnaq)** | `gallery.html`, `faq.html` | `css/media.css` | `js/interactive.js` | Split WAI-ARIA lightbox & synonym-aware FAQ search |
 | **Member 5** | `news.html`, `support.html` | `css/a11y.css` | `js/a11y.js` | Toggles `html[data-theme="light"]` across all pages |
 
@@ -77,4 +79,3 @@ corecraft-pc/
 - **Semantic HTML5 & WAI-ARIA:** Landmarks (`<header>`, `<nav>`, `<main>`, `<footer>`), skip-to-content link, `<table aria-describedby>` with `<caption>`, `<th scope="col|row">`, `<tfoot>` live summaries, `aria-pressed`, `aria-sort`, and `aria-live="polite"` status regions.
 - **Defensive, Zero-Injection JavaScript:** Strict IIFE encapsulation (`"use strict"`), delegated event listeners (`addEventListener`), zero inline handlers, zero `alert()` pop-ups, and zero `innerHTML` mutations (exclusively uses `textContent` and `document.createElement`).
 - **Dark & Light Theme Ready:** All component rules in `css/components.css` reference `css/base.css` custom properties with fallbacks, supporting both the default **Warm Obsidian** palette and the **Warm Linen** light theme (`html[data-theme="light"]`).
- 
