@@ -34,6 +34,7 @@ corecraft-pc/
 ├── js/
 │   ├── filter.js                 # [Member 2] Instant search, multi-filter, table sort, VAT, live configurator & quote modal
 │   ├── interactive.js            # [Member 4] Gallery filter/sort, accessible lightbox & FAQ accordion
+│   ├── nav.js                    # [Member 1] Responsive mobile menu toggle & active-page highlight
 │   └── validation.js             # [Member 3] Client-side form validation & safe URL pre-filling
 │
 ├── images/
@@ -66,7 +67,7 @@ corecraft-pc/
 
 | Member | Pages | Stylesheet | Script | Key Cross-Page Hooks |
 | :--- | :--- | :--- | :--- | :--- |
-| **Member 1** | `index.html`, `about.html` | `css/base.css` | — | Shared 10-page `<header>` and `<footer>` shell |
+| **Member 1 (Basil)** | `index.html`, `about.html` | `css/base.css` | `js/nav.js` | Shared 10-page `<header>` and `<footer>` shell, Warm Obsidian/Linen tokens, and responsive mobile menu |
 | **Member 2 (Meshal Hakami)** | `catalog.html`, `pricing.html` | `css/components.css` | `js/filter.js` | Deep-links selected parts/tiers to `booking.html?build=...` & `booking.html?items=...` |
 | **Member 3 (Abdullah Al-Subhi)** | `booking.html`, `contact.html` | `css/forms.css` | `js/validation.js` | Safely pre-fills build selections from `?build=` or `?items=` and validates imported quote information from `?total=` and `?ref=CC-QTE-XXXX`. Provides accessible inline form validation and demo-only submission handling. |
 | **Member 4 (Eyad Bushnaq)** | `gallery.html`, `faq.html` | `css/media.css` | `js/interactive.js` | Split WAI-ARIA lightbox & synonym-aware FAQ search |
