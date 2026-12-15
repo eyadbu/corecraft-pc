@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<!--
+  File: index.html
+  Team Member: Basil - 446001842 (Member 1)
+  Course: CS3810: Web Development - Lab 8 (Course Project: CoreCraft PC)
+  Description:
+    Home page: hero introduction, build assurances, the six signature builds with SAR prices,
+    the four-step build process, and a call to action.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CoreCraft PC builds bespoke gaming rigs, creator workstations and walnut desk setups in Saudi Arabia, with 60-minute burn-in testing and a 2-year local warranty.">
+  <title>Home | CoreCraft PC</title>
+  <link rel="icon" type="image/svg+xml" href="images/corecraft-logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/media.css">
+  <script src="js/nav.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-bar">
+        <a href="index.html" class="brand-logo">
+          <img src="images/corecraft-logo.svg" alt="" width="30" height="30" class="brand-mark" aria-hidden="true">
+          <span>Core<span class="brand-accent">Craft</span> PC</span>
+        </a>
+        <p class="brand-tagline">Bespoke Rigs &bull; Workstations &bull; Desk Hardware</p>
+      </div>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="catalog.html">Catalog</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="booking.html">Custom Build</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <div class="container">
+      <section class="page-hero home-hero" aria-labelledby="home-title">
+        <div>
+          <p class="eyebrow">Hand-Built in Saudi Arabia &bull; 2026 Lineup</p>
+          <h1 id="home-title">Bespoke PCs, built quiet, cool and made to last</h1>
+          <p class="lead">
+            CoreCraft PC designs custom gaming rigs, creator workstations and tactile desk setups in matte obsidian, American walnut and brushed bronze. Every machine is assembled by hand and stress-tested on our bench before it ships.
+          </p>
+          <div class="hero-actions">
+            <a href="booking.html" class="btn btn-primary">Start a Custom Build</a>
+            <a href="catalog.html" class="btn btn-secondary">Browse the Catalog</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="images/build-north-obsidian.jpg" alt="Northline Obsidian gaming PC on a dark walnut desk, lit by warm directional studio light" width="1200" height="800">
+        </div>
+      </section>
+
+      <ul class="assurance-strip" aria-label="CoreCraft build assurances">
+        <li>
+          <span class="assurance-value">60-Min Burn-In</span>
+          <span class="assurance-label">Thermal log sent before dispatch</span>
+        </li>
+        <li>
+          <span class="assurance-value">2-Year Local</span>
+          <span class="assurance-label">Parts &amp; workshop labor warranty</span>
+        </li>
+        <li>
+          <span class="assurance-value">Foam-Locked</span>
+          <span class="assurance-label">Insured GPU-safe KSA shipping</span>
+        </li>
+        <li>
+          <span class="assurance-value">2&ndash;3 Business Days</span>
+          <span class="assurance-label">Standard assembly turnaround</span>
+        </li>
+      </ul>
+
+      <section class="content-section" aria-labelledby="lineup-title">
+        <h2 id="lineup-title">The 2026 Signature Lineup</h2>
+        <p class="section-intro">Six builds and kits, from a 10-liter desk companion to a dual-GPU render workstation. All prices are in Saudi Riyal and include assembly and burn-in testing.</p>
+        <ul class="card-grid">
+          <li>
+            <article class="info-card">
+              <img src="images/build-north-obsidian.jpg" alt="Northline Obsidian matte black mid-tower with glass side panel showing an ASUS ProArt RTX 5070 Ti and Corsair Dominator memory under warm studio light" width="1200" height="800" loading="lazy">
+              <div class="info-card-body">
+                <span class="badge">Gaming Rig</span>
+                <h3>Northline Obsidian</h3>
+                <p>45L mid-tower with Core Ultra 7, ASUS ProArt GeForce RTX 5070 Ti 16GB and Corsair Dominator 32GB DDR5.</p>
+                <p class="card-price">7,499 SAR</p>
+                <a href="gallery.html" class="card-link">View in Gallery &rarr;</a>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="info-card">
+              <img src="images/build-alabaster-studio.jpg" alt="Chalk Studio Panoramic white dual-chamber case with a GIGABYTE AERO RTX 5070 and 360mm liquid cooler" width="1200" height="800" loading="lazy">
+              <div class="info-card-body">
+                <span class="badge">Gaming Rig</span>
+                <h3>Chalk Studio Panoramic</h3>
+                <p>52L dual-chamber with Ryzen 7 9800X3D, GIGABYTE AERO GeForce RTX 5070 12GB and a 360mm AIO.</p>
+                <p class="card-price">6,899 SAR</p>
+                <a href="gallery.html" class="card-link">View in Gallery &rarr;</a>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="info-card">
+              <img src="images/build-monolith-pro.jpg" alt="Monolith Dual-GPU Pro full-tower workstation with two GeForce RTX 5090 graphics cards installed" width="1200" height="800" loading="lazy">
+              <div class="info-card-body">
+                <span class="badge">Workstation</span>
+                <h3>Monolith Dual-GPU Pro</h3>
+                <p>64L full-tower with Ryzen 9 9950X, dual GeForce RTX 5090 32GB and Corsair 128GB DDR5 (4&times;32GB).</p>
+                <p class="card-price">21,900 SAR</p>
+                <a href="gallery.html" class="card-link">View in Gallery &rarr;</a>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="info-card">
+              <img src="images/build-era-compact.jpg" alt="Era 10L compact ITX desktop in brushed aluminum with an oiled walnut top panel" width="1200" height="800" loading="lazy">
+              <div class="info-card-body">
+                <span class="badge">Workstation</span>
+                <h3>Era 10L Compact ITX</h3>
+                <p>10.4L mini-ITX with Core Ultra 5 and RTX 5060 Ti 16GB in a unibody aluminum shell with a walnut top.</p>
+                <p class="card-price">4,850 SAR</p>
+                <a href="gallery.html" class="card-link">View in Gallery &rarr;</a>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="info-card">
+              <img src="images/setup-atelier-dual.jpg" alt="Atelier oiled walnut desk with two 27-inch monitors on a single clamp arm, the left screen showing golden desert dunes and the right screen showing a dark code editor, above a bronze-branded felt mat" width="1200" height="800" loading="lazy">
+              <div class="info-card-body">
+                <span class="badge">Full Setup</span>
+                <h3>Atelier Dual 27-Inch Desk</h3>
+                <p>160 &times; 75 cm oiled walnut desk with a 27&quot; 1440p 240Hz OLED primary monitor, a 27&quot; 1440p calibrated IPS secondary monitor and a single-clamp arm.</p>
+                <p class="card-price">3,699 SAR</p>
+                <a href="gallery.html" class="card-link">View in Gallery &rarr;</a>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="info-card">
+              <img src="images/setup-tactile-kit.jpg" alt="Tactile Desk Gear Kit with a 75 percent aluminum keyboard, walnut wrist rest, wireless mouse, headphones and felt mat" width="1200" height="800" loading="lazy">
+              <div class="info-card-body">
+                <span class="badge">Peripherals</span>
+                <h3>Tactile Desk Gear Kit</h3>
+                <p>75% aluminum keyboard, walnut wrist rest, 54g wireless mouse, studio headphones and felt mat.</p>
+                <p class="card-price">1,199 SAR</p>
+                <a href="gallery.html" class="card-link">View in Gallery &rarr;</a>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </section>
+
+      <section class="content-section" aria-labelledby="process-title">
+        <h2 id="process-title">How Your Build Comes Together</h2>
+        <ol class="step-list">
+          <li>
+            <h3>Choose or customize</h3>
+            <p>Pick a signature build or send us your own parts list through the Custom Build form.</p>
+          </li>
+          <li>
+            <h3>Hand assembly</h3>
+            <p>Clean cable routing and acoustic tuning in 2&ndash;3 business days, or 4&ndash;5 for dual-GPU orders.</p>
+          </li>
+          <li>
+            <h3>60-minute burn-in</h3>
+            <p>Every unit is stress-tested and you receive the thermal log screenshots before dispatch.</p>
+          </li>
+          <li>
+            <h3>Insured delivery</h3>
+            <p>Foam-locked, GPU-safe packaging ships insured to any city in Saudi Arabia.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="cta-panel" aria-labelledby="home-cta-title">
+        <h2 id="home-cta-title">Not sure which build fits you?</h2>
+        <p>Tell us what you play, render or edit, and our workshop team will recommend a configuration within your budget.</p>
+        <div class="hero-actions">
+          <a href="contact.html" class="btn btn-primary">Talk to the Workshop</a>
+          <a href="faq.html" class="btn btn-secondary">Read the FAQ</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>CoreCraft PC</h2>
+          <p>Hand-built gaming systems, quiet creator workstations, and tactile desk gear engineered for clean thermals and long-term reliability.</p>
+        </div>
+        <div>
+          <h2>Storefront</h2>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="catalog.html">Hardware Catalog</a></li>
+            <li><a href="pricing.html">Build Pricing</a></li>
+            <li><a href="gallery.html">Build Gallery</a></li>
+            <li><a href="news.html">Hardware News</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Client Care</h2>
+          <ul class="footer-links">
+            <li><a href="booking.html">Request a Custom Build</a></li>
+            <li><a href="faq.html">Frequently Asked Questions</a></li>
+            <li><a href="support.html">Support &amp; Accessibility</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="about.html">About CoreCraft PC</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 CoreCraft PC &mdash; CS3810 Web Development Project</span>
+        <span>Umm Al-Qura University &bull; College of Computing</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

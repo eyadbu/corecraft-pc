@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<!--
+  File: about.html
+  Team Member: Basil - 446001842 (Member 1)
+  Course: CS3810: Web Development - Lab 8 (Course Project: CoreCraft PC)
+  Description:
+    About page: store story, core values, desk-setup philosophy, and the official
+    store policies (turnaround, burn-in, warranty, returns, shipping).
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn about CoreCraft PC, a Saudi workshop hand-building quiet, cool and upgradeable custom PCs, and read our assembly, testing, warranty and shipping promise.">
+  <title>About Us | CoreCraft PC</title>
+  <link rel="icon" type="image/svg+xml" href="images/corecraft-logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <script src="js/nav.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-bar">
+        <a href="index.html" class="brand-logo">
+          <img src="images/corecraft-logo.svg" alt="" width="30" height="30" class="brand-mark" aria-hidden="true">
+          <span>Core<span class="brand-accent">Craft</span> PC</span>
+        </a>
+        <p class="brand-tagline">Bespoke Rigs &bull; Workstations &bull; Desk Hardware</p>
+      </div>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html" aria-current="page">About</a></li>
+          <li><a href="catalog.html">Catalog</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="booking.html">Custom Build</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <div class="container">
+      <section class="page-hero" aria-labelledby="about-title">
+        <p class="eyebrow">Our Workshop &bull; Our Standards</p>
+        <h1 id="about-title">About CoreCraft PC</h1>
+        <p class="lead">
+          We are a small Saudi workshop that builds computers the way a furniture maker builds a desk: careful materials, quiet engineering and a finish you are happy to look at every day.
+        </p>
+      </section>
+
+      <section class="content-section split" aria-labelledby="story-title">
+        <div>
+          <h2 id="story-title">Why we started</h2>
+          <p>Most pre-built PCs are loud, glowing and hard to upgrade. CoreCraft PC began with a simple idea: offer gamers, creators and engineers in Saudi Arabia machines that run cool and quiet, look calm on a desk, and come with honest local support.</p>
+          <p>Today our lineup covers gaming rigs, creator workstations, compact ITX desktops, full desk setups and tactile peripherals &mdash; all finished in matte obsidian, American walnut and brushed bronze instead of neon lighting.</p>
+        </div>
+        <figure>
+          <img src="images/build-era-compact.jpg" alt="Era 10L compact Mini-ITX desktop in curved dark slate-charcoal anodized aluminum with a slatted walnut top lid and inlaid brass CoreCraft PC logo, resting on an oiled American walnut desk shelf beside a matte-black ceramic espresso cup and a brushed brass desk lamp" width="1200" height="800">
+          <figcaption>The Era 10L Compact ITX: a full workstation in 10.4 liters.</figcaption>
+        </figure>
+      </section>
+
+      <section class="content-section" aria-labelledby="values-title">
+        <h2 id="values-title">What we stand for</h2>
+        <ul class="card-grid">
+          <li>
+            <article class="info-card">
+              <div class="info-card-body">
+                <h3>Quiet by design</h3>
+                <p>We tune fan curves, choose low-noise coolers and plan airflow so your system stays calm even under full load.</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="info-card">
+              <div class="info-card-body">
+                <h3>Tested, not assumed</h3>
+                <p>Each build runs a 60-minute burn-in stress test, and we send you the thermal log screenshots before it leaves the bench.</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="info-card">
+              <div class="info-card-body">
+                <h3>Built to be upgraded</h3>
+                <p>Standard parts, clean cable routing and labeled connections mean future upgrades take minutes, not hours.</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="info-card">
+              <div class="info-card-body">
+                <h3>Accessible for everyone</h3>
+                <p>Our website follows WCAG 2.1 guidance: full keyboard navigation, high-contrast colors and clear text alternatives for every image.</p>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </section>
+
+      <section class="content-section split" aria-labelledby="desk-title">
+        <figure>
+          <img src="images/setup-atelier-dual.jpg" alt="Atelier oiled walnut desk with a dual 27-inch monitor setup, a 240Hz OLED primary screen and a calibrated IPS secondary screen, on a single clamp arm in a dark charcoal room" width="1200" height="800">
+          <figcaption>Beyond towers: the Atelier Dual 27-Inch Desk setup.</figcaption>
+        </figure>
+        <div>
+          <h2 id="desk-title">More than the tower</h2>
+          <p>A great computer deserves a great workspace. That is why we also design complete desk setups and tactile peripherals that match our builds, from the Atelier walnut desk with its dual 27-inch monitor setup (a 240Hz OLED primary and a calibrated IPS secondary) to the Tactile Desk Gear Kit.</p>
+          <p><a href="gallery.html">See every build in the gallery</a></p>
+        </div>
+      </section>
+
+      <section class="content-section" aria-labelledby="promise-title">
+        <h2 id="promise-title">Our customer promise</h2>
+        <dl class="policy-list">
+          <div>
+            <dt>Assembly turnaround</dt>
+            <dd>2&ndash;3 business days for standard builds; 4&ndash;5 business days for dual-GPU or special-request orders.</dd>
+          </div>
+          <div>
+            <dt>Thermal &amp; stability testing</dt>
+            <dd>60-minute burn-in stress test with thermal log screenshots sent before dispatch.</dd>
+          </div>
+          <div>
+            <dt>Local warranty</dt>
+            <dd>2-year local parts and workshop labor warranty.</dd>
+          </div>
+          <div>
+            <dt>Returns &amp; defective swap</dt>
+            <dd>14-day unopened return window; 7-day free pickup swap on defective builds.</dd>
+          </div>
+          <div>
+            <dt>Shipping protection</dt>
+            <dd>Foam-locked, insured GPU-safe shipping across Saudi Arabia (KSA).</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="cta-panel" aria-labelledby="about-cta-title">
+        <h2 id="about-cta-title">Ready to build something that lasts?</h2>
+        <p>Start from one of our six signature builds or describe your own idea, and we will take it from there.</p>
+        <div class="hero-actions">
+          <a href="booking.html" class="btn btn-primary">Request a Custom Build</a>
+          <a href="contact.html" class="btn btn-secondary">Contact Us</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>CoreCraft PC</h2>
+          <p>Hand-built gaming systems, quiet creator workstations, and tactile desk gear engineered for clean thermals and long-term reliability.</p>
+        </div>
+        <div>
+          <h2>Storefront</h2>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="catalog.html">Hardware Catalog</a></li>
+            <li><a href="pricing.html">Build Pricing</a></li>
+            <li><a href="gallery.html">Build Gallery</a></li>
+            <li><a href="news.html">Hardware News</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Client Care</h2>
+          <ul class="footer-links">
+            <li><a href="booking.html">Request a Custom Build</a></li>
+            <li><a href="faq.html">Frequently Asked Questions</a></li>
+            <li><a href="support.html">Support &amp; Accessibility</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="about.html">About CoreCraft PC</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 CoreCraft PC &mdash; CS3810 Web Development Project</span>
+        <span>Umm Al-Qura University &bull; College of Computing</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
