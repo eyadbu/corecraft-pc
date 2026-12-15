@@ -1,0 +1,94 @@
+/*
+ * Team Member: Abdullah Al-Subhi - 446007038 (Member 3)
+ * Course: CS3810: Web Development - Lab 8 (Course Project: CoreCraft PC)
+ * Reusable form layout, responsive fields, and validation states.
+ * Uses shared theme tokens with Warm Obsidian fallbacks and supports the light theme.
+ */
+.form-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+.form-panel {
+  min-width: 0;
+  padding: 1.6rem;
+  background: var(--bg-surface, #23201C);
+  border: 1px solid var(--border-subtle, #342F29);
+  border-radius: var(--radius-md, 10px);
+}
+.form-panel h2 { margin: 0 0 0.5rem; font-size: 1.4rem; }
+.form-panel h3 { margin: 0 0 0.35rem; font-size: 1.05rem; }
+.form-intro, .form-panel p { color: var(--text-secondary, #C9C0B3); }
+.form-intro { margin: 0 0 0.8rem; }
+.form-panel .eyebrow { color: var(--accent, #D4A373); }
+.form-demo {
+  margin: 0 0 1.3rem;
+  padding: 0.7rem 0.9rem;
+  background: var(--bg-inset, #181614);
+  border-left: 3px solid var(--accent, #D4A373);
+  border-radius: var(--radius-xs, 4px);
+  font-size: 0.9rem;
+}
+.form-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem 1rem;
+}
+.form-wide { grid-column: 1 / -1; }
+.form-field { min-width: 0; }
+.form-field label { display: block; margin: 0 0 0.35rem; font-weight: 600; }
+.form-required { color: var(--accent, #D4A373); }
+.form-optional { font-size: 0.8rem; font-weight: 400; color: var(--text-muted, #A69C8E); }
+.core-form input, .core-form select, .core-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--text-muted, #A69C8E);
+  border-radius: var(--radius-xs, 4px);
+  background: var(--bg-inset, #181614);
+  color: var(--text-primary, #F2EDE4);
+  font: inherit;
+  scroll-margin-top: 9rem;
+}
+.core-form textarea { resize: vertical; min-height: 8rem; }
+.core-form input::placeholder, .core-form textarea::placeholder { color: var(--text-muted, #A69C8E); opacity: 1; }
+.core-form select { color-scheme: dark; }
+html[data-theme="light"] .core-form select { color-scheme: light; }
+.core-form [aria-invalid="true"] { border: 2px solid var(--error-border, #C45D52); }
+.form-panel .field-hint { margin: 0.35rem 0 0; font-size: 0.85rem; color: var(--text-muted, #A69C8E); overflow-wrap: anywhere; }
+.form-panel .field-error {
+  margin: 0.4rem 0 0;
+  padding: 0.45rem 0.65rem;
+  background: var(--error-bg, #301917);
+  border-left: 3px solid var(--error-border, #C45D52);
+  color: var(--error-text, #F7C2BC);
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+}
+.form-panel [hidden] { display: none; }
+.form-status { margin: 1rem 0; }
+.form-status:empty { margin: 0; }
+.form-panel .form-status:not(:empty) { padding: 0.75rem; border-radius: var(--radius-xs, 4px); }
+.form-panel .form-status.is-error { background: var(--error-bg, #301917); color: var(--error-text, #F7C2BC); border: 1px solid var(--error-border, #C45D52); }
+.form-panel .form-status.is-success { background: var(--ok-bg, #1A2820); color: var(--ok-text, #B5DEC5); border: 1px solid var(--ok-border, #3E6B52); }
+.form-actions { margin-top: 1.2rem; }
+.form-sidebar { display: grid; gap: 1rem; }
+.form-info-item { padding: 1rem 0; border-top: 1px solid var(--border-subtle, #342F29); }
+.form-info-item:last-child { padding-bottom: 0; }
+.form-info-item p, .form-note p { margin: 0.35rem 0 0.65rem; }
+.form-build-image { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-sm, 6px); border: 1px solid var(--border-subtle, #342F29); margin: 1rem 0; }
+.form-steps { padding-left: 1.35rem; color: var(--text-secondary, #C9C0B3); }
+.form-steps li { margin-bottom: 0.8rem; padding-left: 0.3rem; }
+.form-steps strong { color: var(--text-primary, #F2EDE4); display: block; }
+.form-steps span { display: block; }
+.form-quote { padding: 0.8rem 1rem; margin-bottom: 1.2rem; background: var(--accent-tint, #30251B); border: 1px solid var(--border-strong, #5C5349); border-radius: var(--radius-sm, 6px); overflow-wrap: anywhere; }
+.form-quote p { margin: 0.25rem 0; }
+@media (max-width: 800px) { .form-layout { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  .form-fields { grid-template-columns: 1fr; }
+  .form-panel { padding: 1.1rem; }
+  .form-actions button { width: 100%; }
+  .core-form input, .core-form select, .core-form textarea { scroll-margin-top: 1rem; }
+}
