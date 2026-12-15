@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<!--
+  Team Member: Abdullah Al-Subhi - 446007038 (Member 3)
+  Course: CS3810: Web Development - Lab 8 (Course Project: CoreCraft PC)
+  Custom PC build request form with accessible validation and URL-based build/quote prefill.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Plan a gaming rig, creator workstation, or compact system around your workload and budget. Start with your requirements or a build from our catalog.">
+  <title>Build Your Perfect PC | CoreCraft PC</title>
+  <link rel="icon" type="image/svg+xml" href="images/corecraft-logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/media.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <script src="js/interactive.js" defer></script>
+  <script src="js/validation.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-bar">
+        <a href="index.html" class="brand-logo">
+          <img src="images/corecraft-logo.svg" alt="" width="30" height="30" class="brand-mark" aria-hidden="true">
+          <span>Core<span class="brand-accent">Craft</span> PC</span>
+        </a>
+        <p class="brand-tagline">Bespoke Rigs &bull; Workstations &bull; Desk Hardware</p>
+      </div>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="catalog.html">Catalog</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="booking.html" aria-current="page">Custom Build</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <div class="container">
+      <section class="page-hero" aria-labelledby="page-title">
+        <p class="eyebrow">Custom build requests</p>
+        <h1 id="page-title">Build Your Perfect PC</h1>
+        <p class="lead">Plan a gaming rig, creator workstation, or compact system around your workload and budget. Start with your requirements or a build from our catalog.</p>
+      </section>
+      <div class="form-layout">
+        <section class="form-panel" aria-labelledby="form-title">
+          <h2 id="form-title">Your build requirements</h2>
+          <p class="form-intro">Fields marked with an asterisk (*) are required.</p>
+          <p class="form-demo">Demo only: information is validated locally and is not sent or stored.</p>
+          <noscript><p class="form-demo">Enable JavaScript to use this demo form.</p></noscript>
+          <div class="form-quote" id="booking-quote" hidden>
+            <h3>Imported quote</h3>
+            <p id="booking-quote-details"></p>
+            <p class="field-hint">Values came from the URL and are informational only, not a confirmed price.</p>
+          </div>
+          <form id="booking-form" class="core-form" method="post" novalidate>
+            <div class="form-fields">
+          <div class="form-field">
+            <label for="booking-name">Full name <span class="form-required" aria-hidden="true">*</span></label>
+            <input type="text" id="booking-name" name="booking-name" required minlength="2" maxlength="80" autocomplete="name" placeholder="Your full name" aria-describedby="booking-name-error">
+            
+            <p class="field-error" id="booking-name-error" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="booking-email">Email address <span class="form-required" aria-hidden="true">*</span></label>
+            <input type="email" id="booking-email" name="booking-email" required maxlength="254" autocomplete="email" placeholder="name@example.com" aria-describedby="booking-email-error">
+            
+            <p class="field-error" id="booking-email-error" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="booking-phone">Phone number <span class="form-required" aria-hidden="true">*</span></label>
+            <input type="tel" id="booking-phone" name="booking-phone" required maxlength="24" autocomplete="tel" placeholder="05XXXXXXXX" aria-describedby="booking-phone-hint booking-phone-error">
+            <p class="field-hint" id="booking-phone-hint">Saudi mobile: 05XXXXXXXX or +9665XXXXXXXX.</p>
+            <p class="field-error" id="booking-phone-error" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="booking-use">Primary use <span class="form-required" aria-hidden="true">*</span></label>
+            <select id="booking-use" name="booking-use" required aria-describedby="booking-use-error">
+              <option value="">Choose an option</option>
+              <option value="gaming">Gaming</option>
+              <option value="creator">Content creation</option>
+              <option value="workstation">Workstation / AI</option>
+              <option value="office">Office and study</option>
+              <option value="mixed">Mixed use</option>
+            </select>
+            
+            <p class="field-error" id="booking-use-error" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="booking-budget">Target budget (SAR) <span class="form-required" aria-hidden="true">*</span></label>
+            <input type="number" id="booking-budget" name="booking-budget" required min="1000" max="100000" step="1" placeholder="8000" aria-describedby="booking-budget-hint booking-budget-error">
+            <p class="field-hint" id="booking-budget-hint">Whole SAR amount from 1,000 to 100,000.</p>
+            <p class="field-error" id="booking-budget-error" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="booking-size">Preferred form factor <span class="form-required" aria-hidden="true">*</span></label>
+            <select id="booking-size" name="booking-size" required aria-describedby="booking-size-error">
+              <option value="">Choose an option</option>
+              <option value="any">No preference</option>
+              <option value="atx">ATX / full-size</option>
+              <option value="matx">Micro-ATX</option>
+              <option value="itx">Mini-ITX / compact</option>
+            </select>
+            
+            <p class="field-error" id="booking-size-error" hidden></p>
+          </div>
+          <div class="form-field form-wide">
+            <label for="booking-build">Selected build / parts <span class="form-optional">(optional)</span></label>
+            <input type="text" id="booking-build" name="booking-build" maxlength="1200" placeholder="Optional build or part names" aria-describedby="booking-build-hint booking-build-error">
+            <p class="field-hint" id="booking-build-hint">Automatically filled when you follow a build or quote link.</p>
+            <p class="field-error" id="booking-build-error" hidden></p>
+          </div>
+          <div class="form-field form-wide">
+            <label for="booking-notes">Additional requirements <span class="form-optional">(optional)</span></label>
+            <textarea id="booking-notes" name="booking-notes" rows="5" maxlength="1000" placeholder="Preferred components, target games, software, or other requirements" aria-describedby="booking-notes-hint booking-notes-error"></textarea>
+            <p class="field-hint" id="booking-notes-hint">Up to 1,000 characters.</p>
+            <p class="field-error" id="booking-notes-error" hidden></p>
+          </div>
+            </div>
+            <p class="form-status" role="status" id="booking-status"></p>
+            <div class="form-actions">
+              <button type="submit" class="btn-primary" disabled>Submit build request</button>
+            </div>
+          </form>
+        </section>
+        <aside class="form-sidebar" aria-labelledby="booking-help-title">
+          <section class="form-panel">
+            <p class="eyebrow">Build desk</p>
+            <h2 id="booking-help-title">From concept to configuration</h2>
+            <img class="form-build-image" src="images/build-north-obsidian.jpg" alt="Northline Obsidian desktop PC with a dark chassis and bronze detailing" width="1200" height="800">
+            <ol class="form-steps"><li><strong>Share your needs</strong><span>Tell us your use case, budget, and preferred size.</span></li><li><strong>Compare hardware</strong><span>Explore our catalog and pricing before choosing components.</span></li><li><strong>Review your request</strong><span>Check your information before submitting the demo form.</span></li></ol>
+            <a href="catalog.html" class="btn-secondary">Explore the catalog</a>
+          </section>
+          <section class="form-panel form-note"><h2>Build policies</h2><p>See the FAQ for standard assembly times, local warranty coverage, and GPU-safe shipping.</p><a href="faq.html">Read build FAQs</a></section>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>CoreCraft PC</h2>
+          <p>Hand-built gaming systems, quiet creator workstations, and tactile desk gear engineered for clean thermals and long-term reliability.</p>
+        </div>
+        <div>
+          <h2>Storefront</h2>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="catalog.html">Hardware Catalog</a></li>
+            <li><a href="pricing.html">Build Pricing</a></li>
+            <li><a href="gallery.html">Build Gallery</a></li>
+            <li><a href="news.html">Hardware News</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Client Care</h2>
+          <ul class="footer-links">
+            <li><a href="booking.html">Request a Custom Build</a></li>
+            <li><a href="faq.html">Frequently Asked Questions</a></li>
+            <li><a href="support.html">Support &amp; Accessibility</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="about.html">About CoreCraft PC</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 CoreCraft PC &mdash; CS3810 Web Development Project</span>
+        <span>Umm Al-Qura University &bull; College of Computing</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

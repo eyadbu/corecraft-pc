@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<!--
+  Team Member: Abdullah Al-Subhi - 446007038 (Member 3)
+  Course: CS3810: Web Development - Lab 8 (Course Project: CoreCraft PC)
+  Customer inquiry form with accessible inline validation and demo-only submission.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Have a question about hardware, delivery, or workshop support? Choose a topic and tell us how we can help.">
+  <title>Contact Our Team | CoreCraft PC</title>
+  <link rel="icon" type="image/svg+xml" href="images/corecraft-logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/media.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <script src="js/interactive.js" defer></script>
+  <script src="js/validation.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-bar">
+        <a href="index.html" class="brand-logo">
+          <img src="images/corecraft-logo.svg" alt="" width="30" height="30" class="brand-mark" aria-hidden="true">
+          <span>Core<span class="brand-accent">Craft</span> PC</span>
+        </a>
+        <p class="brand-tagline">Bespoke Rigs &bull; Workstations &bull; Desk Hardware</p>
+      </div>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="catalog.html">Catalog</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="booking.html">Custom Build</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <div class="container">
+      <section class="page-hero" aria-labelledby="page-title">
+        <p class="eyebrow">Client inquiries</p>
+        <h1 id="page-title">Contact Our Team</h1>
+        <p class="lead">Have a question about hardware, delivery, or workshop support? Choose a topic and tell us how we can help.</p>
+      </section>
+      <div class="form-layout">
+        <section class="form-panel" aria-labelledby="form-title">
+          <h2 id="form-title">Send an inquiry</h2>
+          <p class="form-intro">Fields marked with an asterisk (*) are required.</p>
+          <p class="form-demo">Demo only: information is validated locally and is not sent or stored.</p>
+          <noscript><p class="form-demo">Enable JavaScript to use this demo form.</p></noscript>
+          <form id="contact-form" class="core-form" method="post" novalidate>
+            <div class="form-fields">
+          <div class="form-field">
+            <label for="contact-name">Full name <span class="form-required" aria-hidden="true">*</span></label>
+            <input type="text" id="contact-name" name="contact-name" required minlength="2" maxlength="80" autocomplete="name" placeholder="Your full name" aria-describedby="contact-name-error">
+            
+            <p class="field-error" id="contact-name-error" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="contact-email">Email address <span class="form-required" aria-hidden="true">*</span></label>
+            <input type="email" id="contact-email" name="contact-email" required maxlength="254" autocomplete="email" placeholder="name@example.com" aria-describedby="contact-email-error">
+            
+            <p class="field-error" id="contact-email-error" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="contact-phone">Phone number <span class="form-optional">(optional)</span></label>
+            <input type="tel" id="contact-phone" name="contact-phone" maxlength="24" autocomplete="tel" placeholder="05XXXXXXXX" aria-describedby="contact-phone-hint contact-phone-error">
+            <p class="field-hint" id="contact-phone-hint">Saudi mobile: 05XXXXXXXX or +9665XXXXXXXX.</p>
+            <p class="field-error" id="contact-phone-error" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="contact-subject">Inquiry topic <span class="form-required" aria-hidden="true">*</span></label>
+            <select id="contact-subject" name="contact-subject" required aria-describedby="contact-subject-error">
+              <option value="">Choose an option</option>
+              <option value="general">General inquiry</option>
+              <option value="build">Build advice</option>
+              <option value="order">Order or delivery</option>
+              <option value="warranty">Warranty and support</option>
+              <option value="other">Other</option>
+            </select>
+            
+            <p class="field-error" id="contact-subject-error" hidden></p>
+          </div>
+          <div class="form-field form-wide">
+            <label for="contact-message">Message <span class="form-required" aria-hidden="true">*</span></label>
+            <textarea id="contact-message" name="contact-message" rows="5" required minlength="10" maxlength="1000" placeholder="How can we help?" aria-describedby="contact-message-hint contact-message-error"></textarea>
+            <p class="field-hint" id="contact-message-hint">10–1,000 characters. Do not include passwords or payment information.</p>
+            <p class="field-error" id="contact-message-error" hidden></p>
+          </div>
+            </div>
+            <p class="form-status" role="status" id="contact-status"></p>
+            <div class="form-actions">
+              <button type="submit" class="btn-primary" disabled>Send message</button>
+            </div>
+          </form>
+        </section>
+        <aside class="form-sidebar" aria-labelledby="contact-help-title">
+          <section class="form-panel">
+            <p class="eyebrow">Client care</p>
+            <h2 id="contact-help-title">Find the right team</h2>
+            <div class="form-info-item"><h3>Build advice</h3><p>Not sure which parts to choose? Tell us your workload, budget, and preferred form factor.</p><a href="booking.html">Request a custom build</a></div>
+            <div class="form-info-item"><h3>Order and warranty help</h3><p>For delivery questions, troubleshooting, or local warranty coverage, use our support center.</p><a href="support.html">Visit support</a></div>
+            <div class="form-info-item"><h3>Quick answers</h3><p>Review assembly times, returns, shipping within Saudi Arabia, and compatibility.</p><a href="faq.html">Browse FAQs</a></div>
+          </section>
+          <section class="form-panel form-note"><h2>Workshop &amp; delivery</h2><p>CoreCraft PC serves customers across Saudi Arabia. This course-project storefront has no published physical workshop address or live messaging service.</p></section>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>CoreCraft PC</h2>
+          <p>Hand-built gaming systems, quiet creator workstations, and tactile desk gear engineered for clean thermals and long-term reliability.</p>
+        </div>
+        <div>
+          <h2>Storefront</h2>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="catalog.html">Hardware Catalog</a></li>
+            <li><a href="pricing.html">Build Pricing</a></li>
+            <li><a href="gallery.html">Build Gallery</a></li>
+            <li><a href="news.html">Hardware News</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Client Care</h2>
+          <ul class="footer-links">
+            <li><a href="booking.html">Request a Custom Build</a></li>
+            <li><a href="faq.html">Frequently Asked Questions</a></li>
+            <li><a href="support.html">Support &amp; Accessibility</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="about.html">About CoreCraft PC</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 CoreCraft PC &mdash; CS3810 Web Development Project</span>
+        <span>Umm Al-Qura University &bull; College of Computing</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
