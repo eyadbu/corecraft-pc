@@ -74,7 +74,7 @@ corecraft-pc/
 | **Member 5** | `news.html`, `support.html` | `css/a11y.css` | `js/a11y.js` | Toggles `html[data-theme="light"]` across all pages |
 
 ---
-
+ 
 ## Engineering & Accessibility Highlights
 
 - **Semantic HTML5 & WAI-ARIA:** Landmarks (`<header>`, `<nav>`, `<main>`, `<footer>`), skip-to-content link, `<table aria-describedby>` with `<caption>`, `<th scope="col|row">`, `<tfoot>` live summaries, `aria-pressed`, `aria-sort`, and `aria-live="polite"` status regions.
