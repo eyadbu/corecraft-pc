@@ -7,7 +7,7 @@
 CoreCraft PC is a 10-page custom PC and boutique desk hardware storefront tailored for the Saudi Arabian market (SAR pricing, 15% VAT support, local 2-year workshop warranty, and GPU-safe KSA shipping).
 
 ---
-
+ 
 ## Project Directory Structure
 
 The repository keeps all 10 agreed HTML entry points at the root so GitHub Pages hosting and cross-member navigation links work seamlessly across branches, while grouping stylesheets, scripts, studio media, and team documentation into dedicated directories:
