@@ -7,7 +7,7 @@
 CoreCraft PC is a 10-page custom PC and boutique desk hardware storefront tailored for the Saudi Arabian market (SAR pricing, 15% VAT support, local 2-year workshop warranty, and GPU-safe KSA shipping).
 
 ---
- 
+
 ## Project Directory Structure
 
 The repository keeps all 10 agreed HTML entry points at the root so GitHub Pages hosting and cross-member navigation links work seamlessly across branches, while grouping stylesheets, scripts, studio media, and team documentation into dedicated directories:
@@ -26,12 +26,14 @@ corecraft-pc/
 ├── support.html                  # [Member 5] Support center & accessibility controls
 │
 ├── css/
+│   ├── a11y.css                  # [Member 5] Focus, text sizing, reading controls and guides
 │   ├── base.css                  # Core tokens (dark + light theme), typography, header & footer
 │   ├── components.css            # [Member 2] Product/tier cards, data tables, badges, buttons & configurator modals
 │   ├── forms.css                 # [Member 3] Responsive forms, input states & inline validation messages
 │   └── media.css                 # [Member 4] Assurance strips, filter toolbars, gallery & accordions
 │
 ├── js/
+│   ├── a11y.js                   # [Member 5] Display preferences shared across pages
 │   ├── filter.js                 # [Member 2] Instant search, multi-filter, table sort, VAT, live configurator & quote modal
 │   ├── interactive.js            # [Member 4] Gallery filter/sort, accessible lightbox & FAQ accordion
 │   ├── nav.js                    # [Member 1] Responsive mobile menu toggle & active-page highlight
@@ -71,7 +73,7 @@ corecraft-pc/
 | **Member 2 (Meshal Hakami)** | `catalog.html`, `pricing.html` | `css/components.css` | `js/filter.js` | Deep-links selected parts/tiers to `booking.html?build=...` & `booking.html?items=...` |
 | **Member 3 (Abdullah Al-Subhi)** | `booking.html`, `contact.html` | `css/forms.css` | `js/validation.js` | Safely pre-fills build selections from `?build=` or `?items=` and validates imported quote information from `?total=` and `?ref=CC-QTE-XXXX`. Provides accessible inline form validation and demo-only submission handling. |
 | **Member 4 (Eyad Bushnaq)** | `gallery.html`, `faq.html` | `css/media.css` | `js/interactive.js` | Split WAI-ARIA lightbox & synonym-aware FAQ search |
-| **Member 5** | `news.html`, `support.html` | `css/a11y.css` | `js/a11y.js` | Toggles `html[data-theme="light"]` across all pages |
+| **Member 5 (Aide Nasser Alrefai)** | `news.html`, `support.html` | `css/a11y.css` | `js/a11y.js` | Persists light mode and larger text across all pages |
 
 ---
  

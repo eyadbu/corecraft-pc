@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!--
+  File: support.html
+  Team Member: Aide Nasser Alrefai - 446000786 (Member 5)
+  Course: CS3810: Web Development - Lab 8 (Course Project: CoreCraft PC)
+  Description: Provides troubleshooting steps and guidance on accessibility controls.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Check your hardware, prepare a support request or adjust this site to suit your screen.">
+  <title>Support &amp; accessibility | CoreCraft PC</title>
+  <link rel="icon" type="image/svg+xml" href="images/corecraft-logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/media.css">
+  <script src="js/nav.js" defer></script>
+  <link rel="stylesheet" href="css/a11y.css">
+  <script src="js/a11y.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-bar">
+        <a href="index.html" class="brand-logo">
+          <img src="images/corecraft-logo.svg" alt="" width="30" height="30" class="brand-mark" aria-hidden="true">
+          <span>Core<span class="brand-accent">Craft</span> PC</span>
+        </a>
+        <p class="brand-tagline">Bespoke Rigs &bull; Workstations &bull; Desk Hardware</p>
+      </div>
+      <div class="view-tools" role="group" aria-label="Display preferences">
+        <button type="button" id="light-mode" aria-pressed="false">Light mode</button>
+        <button type="button" id="large-text" aria-pressed="false">Larger text</button>
+      </div>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="catalog.html">Catalog</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="booking.html">Custom Build</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="support.html" aria-current="page">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main tabindex="-1" id="main-content" class="site-main">
+    <div class="container">
+      <div class="page-hero">
+        <p class="eyebrow">Client care • CoreCraft PC</p>
+        <h1>Support &amp; accessibility</h1>
+        <p class="lead">Check your hardware, prepare a support request or adjust this site to suit your screen.</p>
+      </div>
+      <div class="bench-grid">
+            <article class="bench-card">
+                <p class="eyebrow">01 / COMPATIBILITY</p>
+                <h2>Check a parts list</h2>
+                <ol><li>Find the exact CPU model on the motherboard’s support list.</li><li>Check the required BIOS version and RAM generation.</li><li>Compare case clearance with your GPU and cooler dimensions.</li></ol>
+                <p><a href="catalog.html">Review parts →</a></p>
+            </article>
+            <article class="bench-card">
+                <p class="eyebrow">02 / DISPLAY</p>
+                <h2>No signal on screen</h2>
+                <ol><li>Select the input that matches your monitor cable.</li><li>If you have a dedicated GPU, connect the monitor to its video output.</li><li>Try another cable or monitor. Include your PC model and any diagnostic lights in your message.</li></ol>
+                <p><a href="contact.html">Contact support →</a></p>
+            </article>
+            <article class="bench-card">
+              <p class="eyebrow">03 / ACCESSIBILITY</p>
+              <h2>Adjust your view</h2>
+              <ol>
+                <li>Choose Light mode in the header for a pale background.</li>
+                <li>Turn on Larger text to increase the base font size by 25%. Select it again to reset.</li>
+                <li>Press Tab to see the focus ring. Use Enter for links and Space for buttons.</li>
+              </ol>
+              <p><a href="faq.html">Explore common questions →</a></p>
+            </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>CoreCraft PC</h2>
+          <p>Hand-built gaming systems, quiet creator workstations, and tactile desk gear engineered for clean thermals and long-term reliability.</p>
+        </div>
+        <div>
+          <h2>Storefront</h2>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="catalog.html">Hardware Catalog</a></li>
+            <li><a href="pricing.html">Build Pricing</a></li>
+            <li><a href="gallery.html">Build Gallery</a></li>
+            <li><a href="news.html">Hardware News</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Client Care</h2>
+          <ul class="footer-links">
+            <li><a href="booking.html">Request a Custom Build</a></li>
+            <li><a href="faq.html">Frequently Asked Questions</a></li>
+            <li><a href="support.html">Support &amp; Accessibility</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="about.html">About CoreCraft PC</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 CoreCraft PC &mdash; CS3810 Web Development Project</span>
+        <span>Umm Al-Qura University &bull; College of Computing</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -16,6 +16,8 @@
   <link rel="icon" type="image/svg+xml" href="images/corecraft-logo.svg">
   <link rel="stylesheet" href="css/base.css">
   <script src="js/nav.js" defer></script>
+  <link rel="stylesheet" href="css/a11y.css">
+  <script src="js/a11y.js" defer></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -28,6 +30,10 @@
           <span>Core<span class="brand-accent">Craft</span> PC</span>
         </a>
         <p class="brand-tagline">Bespoke Rigs &bull; Workstations &bull; Desk Hardware</p>
+      </div>
+      <div class="view-tools" role="group" aria-label="Display preferences">
+        <button type="button" id="light-mode" aria-pressed="false">Light mode</button>
+        <button type="button" id="large-text" aria-pressed="false">Larger text</button>
       </div>
       <nav aria-label="Primary navigation">
         <ul class="nav-list">
@@ -46,7 +52,7 @@
     </div>
   </header>
 
-  <main id="main-content" class="site-main">
+  <main tabindex="-1" id="main-content" class="site-main">
     <div class="container">
       <section class="page-hero" aria-labelledby="about-title">
         <p class="eyebrow">Our Workshop &bull; Our Standards</p>

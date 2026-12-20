@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!--
+  File: news.html
+  Team Member: Aide Nasser Alrefai - 446000786 (Member 5)
+  Course: CS3810: Web Development - Lab 8 (Course Project: CoreCraft PC)
+  Description: Presents hardware guides with expandable articles and related store links.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Three checks to make before choosing a new build or upgrading your current PC.">
+  <title>Hardware news &amp; guides | CoreCraft PC</title>
+  <link rel="icon" type="image/svg+xml" href="images/corecraft-logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/media.css">
+  <script src="js/nav.js" defer></script>
+  <link rel="stylesheet" href="css/a11y.css">
+  <script src="js/a11y.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-bar">
+        <a href="index.html" class="brand-logo">
+          <img src="images/corecraft-logo.svg" alt="" width="30" height="30" class="brand-mark" aria-hidden="true">
+          <span>Core<span class="brand-accent">Craft</span> PC</span>
+        </a>
+        <p class="brand-tagline">Bespoke Rigs &bull; Workstations &bull; Desk Hardware</p>
+      </div>
+      <div class="view-tools" role="group" aria-label="Display preferences">
+        <button type="button" id="light-mode" aria-pressed="false">Light mode</button>
+        <button type="button" id="large-text" aria-pressed="false">Larger text</button>
+      </div>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="catalog.html">Catalog</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="news.html" aria-current="page">News</a></li>
+          <li><a href="booking.html">Custom Build</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main tabindex="-1" id="main-content" class="site-main">
+    <div class="container">
+      <div class="page-hero">
+        <p class="eyebrow">Workshop journal • 2026 lineup</p>
+        <h1>Hardware news &amp; guides</h1>
+        <p class="lead">Three checks to make before choosing a new build or upgrading your current PC.</p>
+      </div>
+      <div class="bench-grid">
+            <article class="bench-card" >
+                <img src="images/catalog/part-gpu-proart.jpg" width="1200" height="800" alt="ProArt graphics card and its cooling fans">
+                <p class="eyebrow">01 / GRAPHICS</p>
+                <h2>Will that GPU fit?</h2>
+                <p>A card can fit the motherboard and still be too long for the case.</p>
+                <details><summary>Read guide</summary><p>Check the case’s GPU clearance with the front fans or radiator installed. Compare it with the card length, then check slot thickness and room for the power cable.</p></details>
+                <p><a href="catalog.html">Browse components →</a></p>
+            </article>
+            <article class="bench-card" >
+                <img src="images/catalog/part-ddr5-32gb.jpg" width="1200" height="800" alt="DDR5 desktop memory kit">
+                <p class="eyebrow">02 / MEMORY</p>
+                <h2>Planning a RAM upgrade</h2>
+                <p>Start with your motherboard model before picking a memory kit.</p>
+                <details><summary>Read guide</summary><p>Look up the supported memory generation and capacity. DDR4 and DDR5 use different slots. For a two-stick kit, follow the slot order in the motherboard manual.</p></details>
+                <p><a href="support.html">Get upgrade help →</a></p>
+            </article>
+            <article class="bench-card" >
+                <img src="images/build-era-compact.jpg" width="1200" height="800" alt="Compact Era 10L desktop with walnut top">
+                <p class="eyebrow">03 / BUILDS</p>
+                <h2>Where to spend first</h2>
+                <p>Build your budget around the tasks you run most often.</p>
+                <details><summary>Read guide</summary><p>For gaming, compare GPU performance at your monitor resolution. For virtual machines, estimate how much memory each guest needs. Include storage and cooling in the total.</p></details>
+                <p><a href="pricing.html">Compare prices →</a></p>
+            </article>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>CoreCraft PC</h2>
+          <p>Hand-built gaming systems, quiet creator workstations, and tactile desk gear engineered for clean thermals and long-term reliability.</p>
+        </div>
+        <div>
+          <h2>Storefront</h2>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="catalog.html">Hardware Catalog</a></li>
+            <li><a href="pricing.html">Build Pricing</a></li>
+            <li><a href="gallery.html">Build Gallery</a></li>
+            <li><a href="news.html">Hardware News</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Client Care</h2>
+          <ul class="footer-links">
+            <li><a href="booking.html">Request a Custom Build</a></li>
+            <li><a href="faq.html">Frequently Asked Questions</a></li>
+            <li><a href="support.html">Support &amp; Accessibility</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="about.html">About CoreCraft PC</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 CoreCraft PC &mdash; CS3810 Web Development Project</span>
+        <span>Umm Al-Qura University &bull; College of Computing</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

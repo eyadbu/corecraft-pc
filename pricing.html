@@ -23,6 +23,9 @@
   <link rel="stylesheet" href="css/components.css">
   <script src="js/interactive.js" defer></script>
   <script src="js/filter.js" defer></script>
+  <script src="js/nav.js" defer></script>
+  <link rel="stylesheet" href="css/a11y.css">
+  <script src="js/a11y.js" defer></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -35,6 +38,10 @@
           <span>Core<span class="brand-accent">Craft</span> PC</span>
         </a>
         <p class="brand-tagline">Bespoke Rigs &bull; Workstations &bull; Desk Hardware</p>
+      </div>
+      <div class="view-tools" role="group" aria-label="Display preferences">
+        <button type="button" id="light-mode" aria-pressed="false">Light mode</button>
+        <button type="button" id="large-text" aria-pressed="false">Larger text</button>
       </div>
       <nav aria-label="Primary navigation">
         <ul class="nav-list">
@@ -53,7 +60,7 @@
     </div>
   </header>
 
-  <main id="main-content" class="site-main">
+  <main tabindex="-1" id="main-content" class="site-main">
     <div class="container">
       <section class="page-hero" aria-labelledby="pricing-page-title">
         <p class="eyebrow">Transparent SAR Rate Sheet &bull; Official Schedule</p>
@@ -1282,7 +1289,7 @@
           <div class="config-media-frame">
             <img id="item-modal-img" src="images/build-north-obsidian.jpg" alt="Configuration preview" width="1200" height="800">
           </div>
-          <div class="telemetry-grid" aria-label="Availability and coverage summary">
+          <div class="telemetry-grid" role="group" aria-label="Availability and coverage summary">
             <div class="telemetry-box">
               <span class="telemetry-label">Turnaround</span>
               <span id="item-modal-lead" class="telemetry-value">2-3 Business Days</span>
@@ -1364,7 +1371,7 @@
 
         <ul id="quote-modal-list" class="quote-list" aria-label="Quoted line items"></ul>
 
-        <div class="quote-totals-box" aria-label="Quote price breakdown">
+        <div class="quote-totals-box" role="group" aria-label="Quote price breakdown">
           <div class="quote-total-row">
             <span>Ex-VAT Subtotal</span>
             <span id="quote-modal-exvat">0 SAR</span>
