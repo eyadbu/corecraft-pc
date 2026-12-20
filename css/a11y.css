@@ -1,0 +1,60 @@
+/*
+  File: css/a11y.css
+  Team Member: Aide Nasser Alrefai - 446000786 (Member 5)
+  Course: CS3810: Web Development - Lab 8 (Course Project: CoreCraft PC)
+  Description: Styles keyboard focus, display controls and responsive guide cards.
+*/
+html[data-size="large"] { font-size: 125%; }
+html { scroll-padding-top: 10rem; }
+body :focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--focus-ink);
+}
+.view-tools { display: flex; gap: .5rem; flex-wrap: wrap; }
+.view-tools button {
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 600;
+  padding: .55rem .8rem;
+  border: 1px solid var(--accent);
+  border-radius: .45rem;
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.view-tools button:hover { background: var(--accent-tint); }
+.view-tools button[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent); }
+.view-tools button[aria-pressed="true"]::before { content: "✓ "; }
+.site-header .header-inner { gap: .6rem 1rem; }
+.site-header nav { flex: 1 0 100%; }
+.site-header .nav-list { justify-content: space-between; }
+.bench-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.2rem; }
+.bench-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.4rem;
+}
+.bench-card img { width: 100%; height: auto; border-radius: .4rem; margin-bottom: 1rem; }
+.bench-card h2 { font-size: 1.4rem; }
+.bench-card ol { padding-left: 1.3rem; }
+.bench-card li { margin-bottom: .7rem; color: var(--text-secondary); }
+.bench-card summary { cursor: pointer; font-weight: bold; color: var(--accent); margin: 1rem 0; }
+.bench-card a { display: inline-block; margin-top: 1rem; }
+@media (max-width: 55rem) {
+  .bench-grid { grid-template-columns: 1fr; }
+  .site-header { position: static; }
+  html { scroll-padding-top: 1rem; }
+  .site-header .header-inner { gap: .5rem; }
+  .site-header .brand-bar { width: 100%; }
+  .site-header nav { flex: 1 1 auto; }
+  .site-header nav:has(.is-open) { flex-basis: 100%; }
+  .site-header .nav-list { flex-wrap: wrap; }
+  .view-tools button { padding: .5rem; }
+  .page-hero { padding: 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body *, body *::before, body *::after { transition: none; animation: none; }
+}
