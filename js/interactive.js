@@ -561,6 +561,11 @@
     if (searchForm) {
       searchForm.addEventListener("submit", function (event) {
         event.preventDefault();
+        if (searchInput && !searchInput.value.trim()) {
+          showError("Enter a keyword to search the questions.");
+          searchInput.focus();
+          return;
+        }
         if (!filterFaqs() && searchInput) {
           searchInput.focus();
         }
